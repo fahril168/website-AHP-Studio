@@ -1591,7 +1591,7 @@
             <h2 class="card-title">Kurva Gradien</h2>
           </div>
           <div style="margin-bottom:12px;">
-            <div class="tab-bar">
+            <div class="tab-bar tab-bar-fit">
               ${snap.criteriaNames.map(function (c, i) {
                 return `<button class="tab-btn ${i === sensIdx ? 'active' : ''} btn-sens-crit" data-c="${i}">${escapeHtml(c)}</button>`;
               }).join('')}

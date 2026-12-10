@@ -421,11 +421,11 @@
   function renderGradientSensitivityChart(container, sensData, altNames, criterionName) {
     if (!container) return;
     const width = 720;
-    const height = 380;
+    const height = 410;
     const leftPad = 60;
-    const rightPad = 140;
-    const topPad = 56;
-    const bottomPad = 50;
+    const rightPad = 24;
+    const topPad = 52;
+    const bottomPad = 84;
     const plotW = width - leftPad - rightPad;
     const plotH = height - topPad - bottomPad;
 
@@ -459,7 +459,7 @@
     });
 
     parts.push(`<line x1="${leftPad}" y1="${topPad + plotH}" x2="${leftPad + plotW}" y2="${topPad + plotH}" stroke="#e5e7eb"/>`);
-    parts.push(`<text x="${leftPad + plotW / 2}" y="${height - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Bobot "${escapeXml(criterionName)}" (%)</text>`);
+    parts.push(`<text x="${leftPad + plotW / 2}" y="${topPad + plotH + 38}" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Bobot "${escapeXml(criterionName)}" (%)</text>`);
 
     // Current Base Weight Line
     const baseX = mapX(sensData.baseWeight);
@@ -479,6 +479,8 @@
     });
 
     // Alternative Lines
+    const legY = topPad + plotH + 66;
+    const legStep = plotW / Math.max(1, altNames.length);
     altNames.forEach(function (name, aIdx) {
       const color = getAltColor(name, aIdx);
       const pts = series.map(function (pt) {
@@ -487,10 +489,9 @@
       parts.push(`<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>`);
 
       const endScore = series.length ? series[series.length - 1].scores[aIdx] : 0;
-      const legY = topPad + 24 + aIdx * 36;
-      parts.push(`<circle cx="${leftPad + plotW + 18}" cy="${legY}" r="4.5" fill="${color}"/>`);
-      parts.push(`<text x="${leftPad + plotW + 29}" y="${legY + 4}" font-size="12" font-weight="700" fill="#111827">${escapeXml(name)}</text>`);
-      parts.push(`<text x="${leftPad + plotW + 29}" y="${legY + 18}" font-size="10" fill="#6b7280">Di 100%: ${(endScore * 100).toFixed(1)}%</text>`);
+      const lx = leftPad + aIdx * legStep;
+      parts.push(`<circle cx="${lx + 6}" cy="${legY}" r="4.5" fill="${color}"/>`);
+      parts.push(`<text x="${lx + 16}" y="${legY + 4}" font-size="11.5" font-weight="700" fill="#111827">${escapeXml(name)} <tspan font-weight="500" fill="#6b7280">(Di 100%: ${(endScore * 100).toFixed(1)}%)</tspan></text>`);
     });
 
     // Hover overlay group (hidden until pointer moves over plot)
