@@ -4,11 +4,11 @@
 
   const FONT_STACK = "'Plus Jakarta Sans', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif";
   const ALT_COLORS = {
-    Grab: '#10b981',   // Emerald
-    Gojek: '#0f766e',  // Deep Teal
-    Maxim: '#111827'   // Matte Charcoal
+    Grab: '#18181b',   // Zinc-900 (Primary shadcn)
+    Gojek: '#059669',  // Emerald-600
+    Maxim: '#2563eb'   // Blue-600
   };
-  const PALETTE = ['#10b981', '#0f766e', '#111827', '#84cc16', '#64748b', '#ef4444', '#0284c7', '#d97706'];
+  const PALETTE = ['#18181b', '#059669', '#2563eb', '#d97706', '#7c3aed', '#e11d48', '#0891b2', '#65a30d'];
 
   function escapeXml(str) {
     return String(str === null || str === undefined ? '' : str)
@@ -164,11 +164,12 @@
   function renderRadarProfileChart(container, criteriaNames, altNames, altLocalMatrix) {
     if (!container) return;
     const width = 640;
-    const height = 400;
-    const cx = 270;
-    const cy = 205;
-    const radius = 132;
-    const nC = Math.max(3, criteriaNames.length);
+    const legCols = Math.min(3, Math.max(1, altNames.length));
+    const legRows = Math.ceil(altNames.length / legCols);
+    const height = 376 + legRows * 26;
+    const cx = width / 2;
+    const cy = 192;
+    const radius = 124;
 
     // Determine max value for nice radial scaling
     let maxVal = 0.42;
@@ -212,7 +213,7 @@
       const outer = pointAt(i, 1);
       parts.push(`<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/>`);
 
-      const lblPt = pointAt(i, 1.18);
+      const lblPt = pointAt(i, 1.17);
       const cos = Math.cos(lblPt.angle);
       const anchor = Math.abs(cos) < 0.2 ? 'middle' : (cos > 0 ? 'start' : 'end');
       parts.push(`<text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="600" fill="#111827">${escapeXml(truncateText(name, 22))}</text>`);
@@ -235,12 +236,17 @@
       });
     });
 
-    // Right Legend
+    // Bottom Centered Legend
+    const colW = Math.min(190, (width - 48) / legCols);
+    const startLegX = (width - colW * legCols) / 2 + 12;
     altNames.forEach(function (altName, aIdx) {
       const color = getAltColor(altName, aIdx);
-      const ly = 96 + aIdx * 34;
-      parts.push(`<rect x="492" y="${ly}" width="12" height="12" rx="3" fill="${color}"/>`);
-      parts.push(`<text x="512" y="${ly + 10}" font-size="12.5" font-weight="700" fill="#111827">${escapeXml(altName)}</text>`);
+      const col = aIdx % legCols;
+      const row = Math.floor(aIdx / legCols);
+      const lx = startLegX + col * colW;
+      const ly = 362 + row * 24;
+      parts.push(`<rect x="${lx.toFixed(1)}" y="${ly}" width="12" height="12" rx="3" fill="${color}"/>`);
+      parts.push(`<text x="${(lx + 18).toFixed(1)}" y="${ly + 10}" font-size="12" font-weight="700" fill="#111827">${escapeXml(truncateText(altName, 20))}</text>`);
     });
 
     parts.push(`</svg>`);
@@ -253,11 +259,13 @@
   function renderGroupedCriteriaScoreChart(container, criteriaNames, altNames, matrixOrMeans, isRatings) {
     if (!container) return;
     const width = 680;
-    const height = 370;
+    const legCols = Math.min(4, Math.max(1, altNames.length));
+    const legRows = Math.ceil(altNames.length / legCols);
     const leftPad = 56;
     const rightPad = 24;
-    const topPad = 68;
-    const bottomPad = 64;
+    const topPad = 52;
+    const bottomPad = 62 + legRows * 22;
+    const height = 345 + legRows * 22;
     const plotW = width - leftPad - rightPad;
     const plotH = height - topPad - bottomPad;
 
@@ -269,12 +277,16 @@
     parts.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"/>`);
     parts.push(`<text x="16" y="24" font-size="13" font-weight="700" fill="#111827">${isRatings ? 'Skor Rata-Rata per Kriteria (1–5)' : 'Prioritas Lokal per Kriteria'}</text>`);
 
-    // Top-right Legend
+    // Bottom Legend (supports arbitrary number of alternatives cleanly)
+    const legColW = plotW / legCols;
     altNames.forEach(function (a, i) {
-      const lx = width - 20 - (altNames.length - i) * 90;
+      const col = i % legCols;
+      const row = Math.floor(i / legCols);
+      const lx = leftPad + col * legColW + 6;
+      const ly = topPad + plotH + 52 + row * 22;
       const color = getAltColor(a, i);
-      parts.push(`<circle cx="${lx}" cy="44" r="5" fill="${color}"/>`);
-      parts.push(`<text x="${lx + 10}" y="48" font-size="11.5" font-weight="600" fill="#374151">${escapeXml(a)}</text>`);
+      parts.push(`<circle cx="${lx}" cy="${ly}" r="5" fill="${color}"/>`);
+      parts.push(`<text x="${lx + 11}" y="${ly + 4}" font-size="11.5" font-weight="600" fill="#374151">${escapeXml(truncateText(a, 18))}</text>`);
     });
 
     ticks.forEach(function (t) {
@@ -418,14 +430,16 @@
   /**
    * 6. Gradient Sensitivity Line Chart (Clean Curve Style + Interactive Hover Tooltip)
    */
-  function renderGradientSensitivityChart(container, sensData, altNames, criterionName) {
+  function renderGradientSensitivityChart(container, sensData, altNames, criterionName, simWeight) {
     if (!container) return;
     const width = 720;
-    const height = 410;
+    const legCols = Math.min(3, Math.max(1, altNames.length));
+    const legRows = Math.ceil(altNames.length / legCols);
     const leftPad = 60;
     const rightPad = 24;
     const topPad = 52;
-    const bottomPad = 84;
+    const bottomPad = 62 + legRows * 24;
+    const height = 388 + legRows * 24;
     const plotW = width - leftPad - rightPad;
     const plotH = height - topPad - bottomPad;
 
@@ -468,6 +482,19 @@
     parts.push(`<rect x="${pillX.toFixed(1)}" y="${topPad + 4}" width="94" height="19" rx="6" fill="#111315"/>`);
     parts.push(`<text x="${(pillX + 47).toFixed(1)}" y="${topPad + 17}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Basis: ${(sensData.baseWeight * 100).toFixed(1)}%</text>`);
 
+    // Live Simulation Weight Line (synced with Simulasi Bobot sliders)
+    if (typeof simWeight === 'number' && isFinite(simWeight) && Math.abs(simWeight - sensData.baseWeight) > 0.0005) {
+      const clampedSim = Math.max(0, Math.min(1, simWeight));
+      const simX = mapX(clampedSim);
+      const simPillW = 106;
+      const simPillX = Math.min(leftPad + plotW - simPillW, Math.max(leftPad, simX - simPillW / 2));
+      const overlapsBase = Math.abs(simPillX - pillX) < 98;
+      const simPillY = overlapsBase ? topPad + 27 : topPad + 4;
+      parts.push(`<line x1="${simX.toFixed(1)}" y1="${topPad}" x2="${simX.toFixed(1)}" y2="${topPad + plotH}" stroke="#059669" stroke-width="2"/>`);
+      parts.push(`<rect x="${simPillX.toFixed(1)}" y="${simPillY}" width="${simPillW}" height="19" rx="6" fill="#059669"/>`);
+      parts.push(`<text x="${(simPillX + simPillW / 2).toFixed(1)}" y="${simPillY + 13}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Simulasi: ${(clampedSim * 100).toFixed(1)}%</text>`);
+    }
+
     // Rank Reversal Breakpoints
     (sensData.breakpoints || []).forEach(function (bp, idx) {
       const bx = mapX(bp.weight);
@@ -478,9 +505,9 @@
       parts.push(`<text x="${(boxX + 53).toFixed(1)}" y="${labelY + 12}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Flip @ ${(bp.weight * 100).toFixed(1)}%</text>`);
     });
 
-    // Alternative Lines
-    const legY = topPad + plotH + 66;
-    const legStep = plotW / Math.max(1, altNames.length);
+    // Alternative Lines & Multi-row Bottom Legend
+    const legY0 = topPad + plotH + 62;
+    const legStep = plotW / legCols;
     altNames.forEach(function (name, aIdx) {
       const color = getAltColor(name, aIdx);
       const pts = series.map(function (pt) {
@@ -489,9 +516,12 @@
       parts.push(`<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>`);
 
       const endScore = series.length ? series[series.length - 1].scores[aIdx] : 0;
-      const lx = leftPad + aIdx * legStep;
-      parts.push(`<circle cx="${lx + 6}" cy="${legY}" r="4.5" fill="${color}"/>`);
-      parts.push(`<text x="${lx + 16}" y="${legY + 4}" font-size="11.5" font-weight="700" fill="#111827">${escapeXml(name)} <tspan font-weight="500" fill="#6b7280">(Di 100%: ${(endScore * 100).toFixed(1)}%)</tspan></text>`);
+      const col = aIdx % legCols;
+      const row = Math.floor(aIdx / legCols);
+      const lx = leftPad + col * legStep;
+      const ly = legY0 + row * 22;
+      parts.push(`<circle cx="${lx + 6}" cy="${ly}" r="4.5" fill="${color}"/>`);
+      parts.push(`<text x="${lx + 16}" y="${ly + 4}" font-size="11.5" font-weight="700" fill="#111827">${escapeXml(truncateText(name, 16))} <tspan font-weight="500" fill="#6b7280">(100%: ${(endScore * 100).toFixed(1)}%)</tspan></text>`);
     });
 
     // Hover overlay group (hidden until pointer moves over plot)
@@ -520,10 +550,11 @@
     const tipBox = svg.querySelector('.sens-tip-box');
     const tipTitle = svg.querySelector('.sens-tip-title');
 
-    hit.addEventListener('mousemove', function (e) {
+    function showTooltipAtClientX(clientX) {
       const rect = svg.getBoundingClientRect();
+      if (!rect.width) return;
       const scaleX = width / rect.width;
-      const svgX = (e.clientX - rect.left) * scaleX;
+      const svgX = (clientX - rect.left) * scaleX;
       const ratio = Math.max(0, Math.min(1, (svgX - leftPad) / plotW));
       const idx = Math.round(ratio * (series.length - 1));
       const pt = series[idx];
@@ -547,7 +578,23 @@
           rowEl.textContent = name + ': ' + (pt.scores[aIdx] * 100).toFixed(2) + '%';
         }
       });
+    }
+
+    hit.addEventListener('mousemove', function (e) {
+      showTooltipAtClientX(e.clientX);
     });
+
+    hit.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches[0]) {
+        showTooltipAtClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    hit.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) {
+        showTooltipAtClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
 
     hit.addEventListener('mouseleave', function () {
       hoverLayer.style.display = 'none';
@@ -563,8 +610,8 @@
     const rowH = 44;
     const topPad = 32;
     const height = topPad + synthItems.length * rowH + 14;
-    const leftPad = 95;
-    const rightPad = 120;
+    const leftPad = 128;
+    const rightPad = 136;
     const plotW = width - leftPad - rightPad;
 
     const parts = [];
@@ -576,7 +623,7 @@
       const y = topPad + idx * rowH + 6;
       const color = getAltColor(item.name, item.index);
       const bw = Math.max(4, Math.min(1, item.normal / 0.65) * plotW);
-      parts.push(`<text x="${leftPad - 10}" y="${y + 18}" text-anchor="end" font-size="12.5" font-weight="700" fill="#111827">#${item.rank} ${escapeXml(item.name)}</text>`);
+      parts.push(`<text x="${leftPad - 10}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="700" fill="#111827">#${item.rank} ${escapeXml(truncateText(item.name, 14))}</text>`);
       parts.push(`<rect x="${leftPad}" y="${y + 2}" width="${plotW}" height="24" rx="6" fill="#f3f4f6"/>`);
       parts.push(`<rect x="${leftPad}" y="${y + 2}" width="${bw.toFixed(1)}" height="24" rx="6" fill="${color}"/>`);
       parts.push(`<text x="${leftPad + bw + 8}" y="${y + 18}" font-size="11.5" font-weight="700" fill="#111827">${(item.normal * 100).toFixed(2)}% (Ideal ${item.ideal.toFixed(3)})</text>`);

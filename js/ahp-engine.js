@@ -111,30 +111,113 @@
    * 3. Part B (Strict Mode): include numeric ratings (1..5) ONLY if the alternative
    *    name appears in column 2 ("Aplikasi ojek online yang pernah kamu pakai").
    */
-  function cleanQuestionnaireData(rawRows, criteriaNames, alternativeNames) {
+  const DEFAULT_PROFILE_QUESTIONS = [
+    {
+      id: 'pq_target',
+      label: 'Apakah kamu mahasiswa Teknik Informatika UHO angkatan 2024?',
+      type: 'single_choice',
+      options: ['Ya', 'Tidak'],
+      required: true,
+      role: 'target_filter',
+      targetExpectedValue: 'Ya',
+      excludeReason: 'Bukan mahasiswa Teknik Informatika UHO angkatan 2024'
+    },
+    {
+      id: 'pq_used',
+      label: 'Aplikasi ojek online yang pernah kamu pakai di Kendari',
+      type: 'used_alternatives',
+      options: [],
+      required: true,
+      role: 'used_alternatives'
+    },
+    {
+      id: 'pq_id',
+      label: '3 digit terakhir NIM',
+      type: 'short_text',
+      options: [],
+      required: true,
+      role: 'identifier'
+    },
+    {
+      id: 'pq_freq',
+      label: 'Seberapa sering kamu memakai ojek online dalam sebulan?',
+      type: 'single_choice',
+      options: ['1-2 kali', '3-5 kali', '6-10 kali', 'Lebih dari 10 kali'],
+      required: true,
+      role: 'demographic'
+    }
+  ];
+
+  function cleanQuestionnaireData(rawRows, criteriaNames, alternativeNames, schemaOpts) {
+    const opts = schemaOpts || {};
+    const strictMode = opts.strictMode !== undefined ? Boolean(opts.strictMode) : true;
+    const profileQuestions = Array.isArray(opts.profileQuestions)
+      ? opts.profileQuestions
+      : DEFAULT_PROFILE_QUESTIONS;
+
+    const pCount = profileQuestions.length;
     const nC = criteriaNames.length;
     const nA = alternativeNames.length;
     const pairs = getCriteriaPairs(nC);
     const pairCount = pairs.length;
-    const ratingStartCol = 5 + pairCount;
+    const pairStartCol = 1 + pCount;
+    const ratingStartCol = pairStartCol + pairCount;
+
+    let targetQIdx = -1;
+    let usedQIdx = -1;
+    let idQIdx = -1;
+    let freqQIdx = -1;
+
+    for (let q = 0; q < pCount; q++) {
+      const pq = profileQuestions[q] || {};
+      if (targetQIdx === -1 && pq.role === 'target_filter') targetQIdx = q;
+      if (usedQIdx === -1 && (pq.role === 'used_alternatives' || pq.type === 'used_alternatives')) usedQIdx = q;
+      if (idQIdx === -1 && pq.role === 'identifier') idQIdx = q;
+      if (freqQIdx === -1 && pq.role === 'demographic') freqQIdx = q;
+    }
+    if (idQIdx === -1) {
+      for (let q = 0; q < pCount; q++) {
+        if ((profileQuestions[q] || {}).type === 'short_text') { idQIdx = q; break; }
+      }
+    }
+    if (freqQIdx === -1) {
+      for (let q = 0; q < pCount; q++) {
+        const pq = profileQuestions[q] || {};
+        if (q !== targetQIdx && (pq.type === 'single_choice' || pq.type === 'checkboxes')) {
+          freqQIdx = q;
+          break;
+        }
+      }
+    }
 
     const altLookup = alternativeNames.map(function (name) {
       return String(name).trim().toLowerCase();
     });
 
-    let totalRows = rawRows.length;
+    const totalRows = rawRows.length;
     let emptyRows = 0;
     let nonEmptyRows = 0;
     const excludedNonTargetRows = [];
     const excludedRatingCells = [];
     const declaredButUnrated = [];
     const validRespondents = [];
+    const allParsedRows = [];
 
     const freqDist = {};
     const appComboDist = {};
     const appUsageStrict = {};
     alternativeNames.forEach(function (a) {
       appUsageStrict[a] = 0;
+    });
+
+    const questionDistributions = profileQuestions.map(function (pq) {
+      return {
+        id: pq.id,
+        label: pq.label,
+        type: pq.type,
+        role: pq.role || '',
+        counts: {}
+      };
     });
 
     const ratingsSums = Array.from({ length: nC }, function () {
@@ -154,53 +237,109 @@
       }
       nonEmptyRows++;
 
-      const statusVal = row[1] !== null && row[1] !== undefined ? String(row[1]).trim() : '';
-      if (statusVal.toLowerCase() !== 'ya') {
-        excludedNonTargetRows.push({
-          excelRow: excelRow,
-          timestamp: row[0] || '',
-          status: statusVal || '(Kosong)',
-          reason: 'Bukan mahasiswa Teknik Informatika UHO angkatan 2024'
-        });
-        continue;
+      const profileAnswers = [];
+      for (let q = 0; q < pCount; q++) {
+        const cell = row[1 + q];
+        profileAnswers.push(cell !== null && cell !== undefined ? String(cell).trim() : '');
       }
 
-      const rawApps = row[2] !== null && row[2] !== undefined ? String(row[2]).trim() : '';
+      const nim = idQIdx >= 0 ? (profileAnswers[idQIdx] || '-') : ('R-' + (idx + 1));
+      const freq = freqQIdx >= 0 ? (profileAnswers[freqQIdx] || '-') : '-';
+      const rawApps = usedQIdx >= 0 ? (profileAnswers[usedQIdx] || '') : alternativeNames.join(', ');
       const usedTokens = rawApps
         .split(',')
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
-      const usedSetLower = new Set(
-        usedTokens.map(function (s) { return s.toLowerCase(); })
-      );
-
-      const nim = row[3] !== null && row[3] !== undefined ? String(row[3]).trim() : '-';
-      const freq = row[4] !== null && row[4] !== undefined ? String(row[4]).trim() : '-';
-
-      freqDist[freq] = (freqDist[freq] || 0) + 1;
-      const comboKey = rawApps || '(Kosong)';
-      appComboDist[comboKey] = (appComboDist[comboKey] || 0) + 1;
 
       const pairwiseBipolar = [];
       const pairwiseSaaty = [];
       for (let p = 0; p < pairCount; p++) {
-        const num = parseNumeric(row[5 + p]);
+        const num = parseNumeric(row[pairStartCol + p]);
         const bipolar = num !== null && num >= 1 && num <= 9 ? Math.round(num) : 5;
         pairwiseBipolar.push(bipolar);
         pairwiseSaaty.push(bipolarToSaaty(bipolar));
       }
 
+      const rawRatings = Array.from({ length: nC }, function (_, c) {
+        return Array.from({ length: nA }, function (__, a) {
+          const colIdx = ratingStartCol + c * nA + a;
+          const numVal = parseNumeric(row[colIdx]);
+          return numVal;
+        });
+      });
+
+      let isTargetValid = true;
+      let statusVal = 'Ya';
+      if (strictMode && targetQIdx >= 0) {
+        const tq = profileQuestions[targetQIdx];
+        const expected = String(tq.targetExpectedValue || 'Ya').trim().toLowerCase();
+        statusVal = profileAnswers[targetQIdx] || '';
+        if (statusVal.toLowerCase() !== expected) {
+          isTargetValid = false;
+          excludedNonTargetRows.push({
+            rawIndex: idx,
+            excelRow: excelRow,
+            timestamp: row[0] || '',
+            nim: nim,
+            status: statusVal || '(Kosong)',
+            reason: tq.excludeReason || ('Jawaban "' + (statusVal || 'Kosong') + '" tidak sesuai target ("' + (tq.targetExpectedValue || 'Ya') + '")')
+          });
+        }
+      }
+
+      allParsedRows.push({
+        rawIndex: idx,
+        excelRow: excelRow,
+        timestamp: row[0] || '',
+        nim: nim,
+        freq: freq,
+        rawApps: rawApps,
+        usedApps: usedTokens,
+        isTargetValid: isTargetValid,
+        profileAnswers: profileAnswers,
+        pairwiseBipolar: pairwiseBipolar,
+        rawRatings: rawRatings
+      });
+
+      if (!isTargetValid) {
+        continue;
+      }
+
+      // Record distributions for valid target respondents
+      for (let q = 0; q < pCount; q++) {
+        const pq = profileQuestions[q] || {};
+        const ans = profileAnswers[q] || '(Kosong)';
+        if (pq.type === 'checkboxes' || pq.type === 'used_alternatives') {
+          ans.split(',').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (tok) {
+            questionDistributions[q].counts[tok] = (questionDistributions[q].counts[tok] || 0) + 1;
+          });
+        } else {
+          questionDistributions[q].counts[ans] = (questionDistributions[q].counts[ans] || 0) + 1;
+        }
+      }
+
+      const usedSetLower = new Set(
+        usedTokens.map(function (s) { return s.toLowerCase(); })
+      );
+
+      if (freqQIdx >= 0) {
+        freqDist[freq] = (freqDist[freq] || 0) + 1;
+      }
+      const comboKey = rawApps || '(Kosong)';
+      appComboDist[comboKey] = (appComboDist[comboKey] || 0) + 1;
+
       const strictRatings = Array.from({ length: nC }, function () {
         return new Array(nA).fill(null);
       });
       const appRatedAtLeastOnce = new Array(nA).fill(false);
+      const enforceUsedCheck = strictMode && usedQIdx >= 0;
 
       for (let c = 0; c < nC; c++) {
         for (let a = 0; a < nA; a++) {
           const colIdx = ratingStartCol + c * nA + a;
           const rawCell = row[colIdx];
-          const numVal = parseNumeric(rawCell);
-          const isDeclaredUsed = usedSetLower.has(altLookup[a]);
+          const numVal = rawRatings[c][a];
+          const isDeclaredUsed = enforceUsedCheck ? usedSetLower.has(altLookup[a]) : true;
 
           if (numVal !== null) {
             if (isDeclaredUsed) {
@@ -210,17 +349,19 @@
               appRatedAtLeastOnce[a] = true;
             } else {
               excludedRatingCells.push({
+                rawIndex: idx,
                 excelRow: excelRow,
                 nim: nim,
                 declaredApps: rawApps || '(Kosong)',
                 criterion: criteriaNames[c],
                 alternative: alternativeNames[a],
                 rawValue: numVal,
-                reason: 'Memberi nilai pada aplikasi yang tidak dicentang di daftar pemakaian'
+                reason: 'Memberi nilai pada alternatif yang tidak dicentang di daftar pemakaian'
               });
             }
           } else if (isDeclaredUsed) {
             declaredButUnrated.push({
+              rawIndex: idx,
               excelRow: excelRow,
               nim: nim,
               declaredApps: rawApps,
@@ -239,15 +380,18 @@
       }
 
       validRespondents.push({
+        rawIndex: idx,
         excelRow: excelRow,
         timestamp: row[0] || '',
         nim: nim,
         freq: freq,
         rawApps: rawApps,
         usedApps: usedTokens,
+        profileAnswers: profileAnswers,
         pairwiseBipolar: pairwiseBipolar,
         pairwiseSaaty: pairwiseSaaty,
-        strictRatings: strictRatings
+        strictRatings: strictRatings,
+        rawRatings: rawRatings
       });
     }
 
@@ -283,11 +427,13 @@
       demographics: {
         freqDist: freqDist,
         appComboDist: appComboDist,
-        appUsageStrict: appUsageStrict
+        appUsageStrict: appUsageStrict,
+        questionDistributions: questionDistributions
       },
       strictMeans: strictMeans,
       strictCounts: ratingsCounts,
-      validRespondents: validRespondents
+      validRespondents: validRespondents,
+      allParsedRows: allParsedRows
     };
   }
 
@@ -802,6 +948,7 @@
   const Engine = {
     SAATY_RI: SAATY_RI,
     BIPOLAR_TO_SAATY: BIPOLAR_TO_SAATY,
+    DEFAULT_PROFILE_QUESTIONS: DEFAULT_PROFILE_QUESTIONS,
     bipolarToSaaty: bipolarToSaaty,
     saatyToBipolar: saatyToBipolar,
     formatSaatyValue: formatSaatyValue,

@@ -162,4 +162,41 @@ derivedMats.forEach((mat, cIdx) => {
 });
 console.log('   OK: Inconsistency helper and Ratings-to-Pairwise converter passed!');
 
+console.log('8. Verifying Dynamic Google-Form Questionnaire Schema & CRUD Rows...');
+const customPQs = [
+  { id: 'q1', label: 'Nama', type: 'short_text', role: 'identifier' },
+  { id: 'q2', label: 'Aktif Kuliah?', type: 'single_choice', options: ['Ya', 'Tidak'], role: 'target_filter', targetExpectedValue: 'Ya' },
+  { id: 'q3', label: 'Semester', type: 'single_choice', options: ['3', '5'], role: 'demographic' },
+  { id: 'q4', label: 'Hobi', type: 'checkboxes', options: ['Coding', 'Gaming'], role: 'demographic' },
+  { id: 'q5', label: 'Laptop Pernah Dipakai', type: 'used_alternatives', role: 'used_alternatives' }
+];
+const dynCrit = ['Performa', 'Baterai', 'Harga']; // 3 pairs
+const dynAlts = ['ThinkPad', 'MacBook']; // 3*2 = 6 rating cells
+const dynRows = [
+  // Row 0: Valid target, used both ThinkPad & MacBook
+  ['2026-12-12 01:00:00', 'Budi', 'Ya', '3', 'Coding, Gaming', 'ThinkPad, MacBook', 3, 5, 4, 5, 4, 3, 5, 4, 3],
+  // Row 1: Non-target ("Tidak")
+  ['2026-12-12 01:05:00', 'Tamu', 'Tidak', '5', 'Gaming', 'ThinkPad', 5, 5, 5, 5, 5, 5, 5, 5, 5],
+  // Row 2: Valid target, only used ThinkPad, but tried rating MacBook too (should be strict-excluded!)
+  ['2026-12-12 01:10:00', 'Siti', 'Ya', '5', 'Coding', 'ThinkPad', 4, 3, 5, 4, 5, 4, 2, 5, 1]
+];
+const dynCleaned = Engine.cleanQuestionnaireData(dynRows, dynCrit, dynAlts, {
+  profileQuestions: customPQs,
+  strictMode: true
+});
+assert.equal(dynCleaned.summary.validRespondents, 2, '2 valid target respondents');
+assert.equal(dynCleaned.summary.excludedNonTarget, 1, '1 non-target respondent');
+assert.equal(dynCleaned.summary.excludedRatingCells, 3, '3 MacBook cells from Siti strict-excluded');
+assert.equal(dynCleaned.allParsedRows.length, 3, 'allParsedRows tracks all 3 non-empty rows for Admin CRUD');
+approx(dynCleaned.strictMeans[0][0], (5 + 4) / 2, 1e-9, 'ThinkPad Performa mean = 4.5');
+approx(dynCleaned.strictMeans[0][1], 4.0, 1e-9, 'MacBook Performa mean = 4.0 (Siti excluded)');
+
+// Empty questionnaire (0 respondents) safety check
+const emptyCleaned = Engine.cleanQuestionnaireData([], dynCrit, dynAlts, { profileQuestions: customPQs, strictMode: true });
+assert.equal(emptyCleaned.summary.validRespondents, 0);
+const emptyAij = Engine.aggregatePairwiseAIJ(emptyCleaned.validRespondents, 3);
+const emptyAhp = Engine.computeEigenvectorAHP(emptyAij);
+approx(emptyAhp.weights[0], 1 / 3, 1e-9, 'Empty questionnaire produces equal 1/3 weights without NaN');
+console.log('   OK: Dynamic Form Builder schema, Strict Cleaning, CRUD row mapping, and 0-respondent safety passed!');
+
 console.log('\nALL AHP ENGINE VERIFICATIONS PASSED SUCCESSFULLY.');
