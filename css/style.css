@@ -23,10 +23,10 @@
   --kpi-aqua: #ffffff;
   --kpi-blush: #ffffff;
 
-  --bg: #fafafa;
+  --bg: #eef0f4;
   --surface: #ffffff;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --border: #dfe3ea;
+  --border-strong: #cbd2dc;
   --text: #09090b;
   --text-secondary: #3f3f46;
   --text-soft: #52525b;
@@ -453,8 +453,8 @@ textarea::selection {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-xs);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
 }
 
 .card-header {
@@ -497,7 +497,7 @@ textarea::selection {
   flex-direction: column;
   justify-content: space-between;
   min-height: 112px;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
 }
 
 .kpi-peach,
@@ -1162,10 +1162,10 @@ table.sd-matrix td.sd-cell.active-cell {
 /* Questionnaire / Graphical / Verbal Rows */
 .pw-row {
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 12px 14px;
   margin-bottom: 10px;
-  background: #ffffff;
+  background: #fafafa;
 }
 
 .pw-row-top {
@@ -1575,10 +1575,10 @@ body.respondent-mode .page-content {
 
 .q-rating-block {
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 12px 14px;
   margin-bottom: 10px;
-  background: #ffffff;
+  background: #fafafa;
 }
 
 .q-rating-row {
@@ -1870,10 +1870,10 @@ body.pin-locked .main-wrap {
 
 .fb-q-card {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 14px 16px;
   margin-bottom: 12px;
-  background: #ffffff;
+  background: #fafafa;
 }
 
 .fb-q-grid {
@@ -1890,9 +1890,9 @@ body.pin-locked .main-wrap {
   align-items: end;
   padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   margin-bottom: 10px;
-  background: #ffffff;
+  background: #fafafa;
 }
 
 .fb-alt-grid {
@@ -1902,9 +1902,9 @@ body.pin-locked .main-wrap {
   align-items: end;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   margin-bottom: 8px;
-  background: #ffffff;
+  background: #fafafa;
 }
 
 .fb-q-actions {
