@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Daftar Kuesioner — AHP Form Studio"
+  entry="home"
+  bodyClass="home-mode"
+  includeSheetJS={true}
+>
+  <div class="main-wrap">
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <a href="/index.html" class="home-brand-bar" id="home-brand-bar" style="text-decoration:none;">
+          <img src="/images/ahp-logo.png" alt="Logo AHP Form Studio" style="width:24px;height:24px;object-fit:contain;flex-shrink:0;" />
+          <span class="home-brand-title">AHP Form Studio</span>
+        </a>
+      </div>
+
+      <div class="topbar-right" id="topbar-right">
+        <a href="/index.html" class="btn btn-outline btn-sm">Beranda</a>
+      </div>
+    </header>
+
+    <!-- Landing-Page Style Orange Low-Poly Hero Strip + Organic Wave -->
+    <section class="studio-hero-banner" aria-label="Ringkasan Studio Kuesioner">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" class="studio-hero-facets">
+        <polygon points="0,0 380,0 220,180" fill="#fb923c" fill-opacity="0.35"></polygon>
+        <polygon points="380,0 820,90 220,180" fill="#c2410c" fill-opacity="0.5"></polygon>
+        <polygon points="820,90 1440,0 1440,260" fill="#9a3412" fill-opacity="0.4"></polygon>
+      </svg>
+
+      <div class="studio-hero-banner-inner">
+        <div>
+          <h1 class="studio-hero-title" id="forms-welcome-title">Selamat datang!</h1>
+          <p class="studio-hero-sub">
+            Siap menyusun kuesioner, memantau jawaban responden, dan menganalisis hasil AHP Anda hari ini.
+          </p>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" class="studio-hero-wave">
+        <path d="M0,42 C240,94 480,10 760,60 C1020,98 1260,18 1440,48 L1440,100 L0,100 Z" fill="#f1f5f9" fill-opacity="0.3"></path>
+        <path d="M0,58 C270,100 510,22 790,72 C1050,104 1280,30 1440,60 L1440,100 L0,100 Z" fill="#f1f5f9"></path>
+      </svg>
+    </section>
+
+    <div class="toast-banner" id="toast-banner" hidden></div>
+
+    <main class="page-content" id="page-content">
+      <!-- Rendered by src/scripts/pages/home.js -->
+    </main>
+  </div>
+
+  <script>
+    import { initHomePage } from '../scripts/pages/home.js';
+
+    function boot() {
+      const api = (window as any).AHPAuthAPI;
+      if (api) {
+        const user = api.requireAuth();
+        if (!user) return;
+        api.mountTopbarUserBadge('topbar-right');
+        const titleEl = document.getElementById('forms-welcome-title');
+        if (titleEl && user.name) {
+          titleEl.textContent = 'Selamat datang, ' + user.name + '!';
+        }
+      }
+      initHomePage();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,313 @@
+---
+const supabaseConfig = {
+  url: import.meta.env.PUBLIC_SUPABASE_URL || 'https://ixgtoxiodndexaszvcby.supabase.co',
+  anonKey: import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '',
+};
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk / Daftar — AHP Form Studio</title>
+    <link rel="icon" type="image/png" href="/images/ahp-logo.png" />
+    <script is:inline src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+      .font-mono-ahp {
+        font-family: 'Red Hat Mono', monospace;
+      }
+    </style>
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c] text-slate-900 flex flex-col">
+    <!-- Low-poly geometric facet overlay matching Landing Page Hero -->
+    <svg
+      viewBox="0 0 1440 800"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 h-full w-full opacity-55"
+    >
+      <polygon points="0,0 380,0 220,300" fill="#fb923c" fill-opacity="0.35"></polygon>
+      <polygon points="380,0 820,140 220,300" fill="#c2410c" fill-opacity="0.55"></polygon>
+      <polygon points="820,140 1180,0 1440,0 1200,340" fill="#f97316" fill-opacity="0.4"></polygon>
+      <polygon points="1200,340 1440,0 1440,500" fill="#9a3412" fill-opacity="0.45"></polygon>
+      <polygon points="0,300 220,300 440,640 0,800" fill="#9a3412" fill-opacity="0.4"></polygon>
+      <polygon points="220,300 820,140 650,560 440,640" fill="#ea580c" fill-opacity="0.5"></polygon>
+      <polygon points="820,140 1200,340 960,700 650,560" fill="#c2410c" fill-opacity="0.45"></polygon>
+    </svg>
+
+    <header class="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 sm:px-12 py-5 text-white">
+      <a href="/index.html" class="flex items-center gap-2.5 font-bold text-[17px]">
+        <img src="/images/ahp-logo.png" alt="Logo AHP Form Studio" class="h-6 w-6 object-contain" />
+        <span>AHP Form Studio</span>
+      </a>
+      <a
+        href="/index.html"
+        class="rounded-full border border-white/70 bg-transparent px-4 py-2 text-sm font-semibold text-white hover:bg-white/15 transition"
+      >
+        Kembali ke Beranda
+      </a>
+    </header>
+
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 pt-4 pb-28">
+      <div class="w-full max-w-md rounded-3xl bg-white p-7 sm:p-8 shadow-[0_24px_56px_-10px_rgba(15,23,42,0.32)]">
+        <div class="mb-5">
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#0f172a]">Akses Workspace AHP</h1>
+          <p class="mt-1 text-sm text-[#475569]">
+            Masuk untuk mengelola kuesioner, matriks perbandingan, dan analisis sensitivitas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1 rounded-full bg-[#f1f5f9] border border-slate-200 p-1 mb-6">
+          <button
+            type="button"
+            id="tab-login"
+            class="rounded-full bg-[#06b6d4] py-2 text-sm font-bold text-[#0f172a] shadow-sm transition"
+          >
+            Masuk
+          </button>
+          <button
+            type="button"
+            id="tab-register"
+            class="rounded-full py-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition"
+          >
+            Daftar Akun
+          </button>
+        </div>
+
+        <div
+          id="auth-error"
+          class="hidden mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        ></div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              placeholder="nama@email.com"
+              class="w-full rounded-xl border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#06b6d4] focus:ring-[#06b6d4]"
+            />
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              placeholder="••••••••"
+              class="w-full rounded-xl border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#06b6d4] focus:ring-[#06b6d4]"
+            />
+          </div>
+          <button
+            type="submit"
+            id="btn-login-submit"
+            class="w-full rounded-full bg-[#06b6d4] py-3 text-sm font-bold text-white shadow-sm hover:bg-[#0891b2] transition"
+          >
+            Masuk ke Studio
+          </button>
+
+          <div id="demo-accounts-box" class="pt-4 border-t border-slate-200">
+            <p class="font-mono-ahp text-xs font-semibold text-slate-500 mb-2">Akun Demo Cepat (MySQL Seeder):</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                id="btn-demo-admin"
+                class="rounded-full border border-[#fed7aa] bg-[#fff7ed] px-3 py-2 text-xs font-bold text-[#9a3412] hover:bg-[#ffedd5] transition"
+              >
+                Demo Admin
+              </button>
+              <button
+                type="button"
+                id="btn-demo-user"
+                class="rounded-full border border-[#bae6fd] bg-[#ecfeff] px-3 py-2 text-xs font-bold text-[#155e75] hover:bg-[#cffafe] transition"
+              >
+                Demo User
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="hidden space-y-4">
+          <div>
+            <label for="reg-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+            <input
+              id="reg-name"
+              type="text"
+              required
+              placeholder="Contoh: Budi Santoso"
+              class="w-full rounded-xl border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#06b6d4] focus:ring-[#06b6d4]"
+            />
+          </div>
+          <div>
+            <label for="reg-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+            <input
+              id="reg-email"
+              type="email"
+              required
+              placeholder="budi@kampus.ac.id"
+              class="w-full rounded-xl border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#06b6d4] focus:ring-[#06b6d4]"
+            />
+          </div>
+          <div>
+            <label for="reg-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+            <input
+              id="reg-password"
+              type="password"
+              minlength="6"
+              required
+              placeholder="Minimal 6 karakter"
+              class="w-full rounded-xl border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#06b6d4] focus:ring-[#06b6d4]"
+            />
+          </div>
+          <button
+            type="submit"
+            id="btn-register-submit"
+            class="w-full rounded-full bg-gradient-to-r from-[#f97316] to-[#ea580c] py-3 text-sm font-bold text-white shadow-sm hover:opacity-95 transition"
+          >
+            Daftar &amp; Buat Kuesioner
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Bottom Organic Wave into Cobalt Slate Footer matching Landing Page -->
+    <div class="relative z-10 mt-auto">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" class="block h-16 w-full">
+        <path d="M0,36 C260,96 520,8 800,58 C1040,98 1260,18 1440,46 L1440,100 L0,100 Z" fill="#1e293b" fill-opacity="0.32"></path>
+        <path d="M0,52 C280,100 540,18 820,68 C1060,104 1280,28 1440,58 L1440,100 L0,100 Z" fill="#1e293b"></path>
+      </svg>
+      <footer class="bg-[#1e293b] py-4 text-center text-xs text-[#cbd5e1]">
+        AHP Form Studio · Sistem Pendukung Keputusan Metode Analytic Hierarchy Process
+      </footer>
+    </div>
+
+    <script is:inline define:vars={{ supabaseConfig }}>
+      window.__AHP_SUPABASE__ = supabaseConfig;
+    </script>
+    <script is:inline src="/js/auth-api.js"></script>
+    <script is:inline>
+      (function () {
+        const API = window.AHPAuthAPI;
+        const params = new URLSearchParams(window.location.search);
+        const nextUrl = params.get('next') || '/forms.html';
+
+        const demoBox = document.getElementById('demo-accounts-box');
+        if (demoBox && API && API.isSupabaseMode && API.isSupabaseMode()) {
+          demoBox.classList.add('hidden');
+        }
+
+        if (API && API.getToken() && API.getCurrentUser()) {
+          API.fetchMe()
+            .then(function () {
+              window.location.href = nextUrl;
+            })
+            .catch(function () {
+              API.clearSession();
+            });
+        }
+
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const formLogin = document.getElementById('form-login');
+        const formRegister = document.getElementById('form-register');
+        const errorBox = document.getElementById('auth-error');
+
+        function showError(msg) {
+          if (!errorBox) return;
+          if (!msg) {
+            errorBox.classList.add('hidden');
+            errorBox.textContent = '';
+          } else {
+            errorBox.textContent = msg;
+            errorBox.classList.remove('hidden');
+          }
+        }
+
+        function setMode(mode) {
+          showError('');
+          if (mode === 'login') {
+            formLogin.classList.remove('hidden');
+            formRegister.classList.add('hidden');
+            tabLogin.className = 'rounded-full bg-[#06b6d4] py-2 text-sm font-bold text-[#0f172a] shadow-sm transition';
+            tabRegister.className = 'rounded-full py-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition';
+          } else {
+            formLogin.classList.add('hidden');
+            formRegister.classList.remove('hidden');
+            tabRegister.className = 'rounded-full bg-[#06b6d4] py-2 text-sm font-bold text-[#0f172a] shadow-sm transition';
+            tabLogin.className = 'rounded-full py-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition';
+          }
+        }
+
+        tabLogin.addEventListener('click', function () {
+          setMode('login');
+        });
+        tabRegister.addEventListener('click', function () {
+          setMode('register');
+        });
+
+        document.getElementById('btn-demo-admin').addEventListener('click', function () {
+          document.getElementById('login-email').value = 'admin@ahpstudio.local';
+          document.getElementById('login-password').value = 'admin123';
+        });
+
+        document.getElementById('btn-demo-user').addEventListener('click', function () {
+          document.getElementById('login-email').value = 'user@ahpstudio.local';
+          document.getElementById('login-password').value = 'user123';
+        });
+
+        formLogin.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          showError('');
+          const btn = document.getElementById('btn-login-submit');
+          btn.disabled = true;
+          btn.textContent = 'Memproses...';
+          try {
+            await API.login(
+              document.getElementById('login-email').value,
+              document.getElementById('login-password').value
+            );
+            window.location.href = nextUrl;
+          } catch (err) {
+            showError(err.message || 'Gagal login.');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Masuk ke Studio';
+          }
+        });
+
+        formRegister.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          showError('');
+          const btn = document.getElementById('btn-register-submit');
+          btn.disabled = true;
+          btn.textContent = 'Mendaftarkan...';
+          try {
+            await API.register(
+              document.getElementById('reg-name').value,
+              document.getElementById('reg-email').value,
+              document.getElementById('reg-password').value
+            );
+            window.location.href = nextUrl;
+          } catch (err) {
+            showError(err.message || 'Gagal mendaftar.');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Daftar & Buat Kuesioner';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

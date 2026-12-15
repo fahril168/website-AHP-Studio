@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const PresetData = require('../js/preset-data.js');
-const Engine = require('../js/ahp-engine.js');
+const PresetData = require('../public/js/preset-data.js');
+const Engine = require('../public/js/ahp-engine.js');
 
 function approx(actual, expected, tol = 1e-5, label = '') {
   assert.ok(

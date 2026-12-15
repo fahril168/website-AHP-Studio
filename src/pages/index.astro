@@ -1,0 +1,1406 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AHP Form Studio — Sistem Pendukung Keputusan Metode AHP</title>
+    <link rel="icon" type="image/png" href="/images/ahp-logo.png" />
+    <script is:inline src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script is:inline id="tailwind-config">
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0369a1',
+              'on-primary': '#ffffff',
+              'cyan-accent': '#06b6d4',
+              'on-cyan-accent': '#0f172a',
+              'cyan-soft': '#cffafe',
+              'on-cyan-soft': '#155e75',
+              'cobalt-deep': '#1e293b',
+              'on-cobalt-deep': '#ffffff',
+              'cobalt-mid': '#0284c7',
+              'on-cobalt-mid': '#131313',
+              'cobalt-soft': '#e0f2fe',
+              'on-cobalt-soft': '#075985',
+              'orange-accent': '#ea580c',
+              'on-orange-accent': '#ffffff',
+              'orange-bright': '#f97316',
+              'on-orange-bright': '#ffffff',
+              'orange-rich': '#c2410c',
+              'on-orange-rich': '#ffffff',
+              'orange-deep': '#9a3412',
+              'orange-soft': '#ffedd5',
+              'on-orange-soft': '#9a3412',
+              surface: '#ffffff',
+              'on-surface': '#0f172a',
+              'surface-tint': '#f1f5f9',
+              'on-surface-tint': '#0f172a',
+              'surface-warm': '#fff7ed',
+              'surface-cyan': '#ecfeff',
+              'surface-card': '#ffffff',
+              'text-secondary': '#334155',
+              'text-muted': '#475569',
+              'text-muted-dark': '#cbd5e1',
+              'border-subtle': '#cbd5e1',
+              'border-cobalt': '#bae6fd',
+              'border-orange': '#fed7aa',
+              'border-dark': '#334155',
+              error: '#ba1a1a',
+              'on-error': '#ffffff',
+            },
+            borderRadius: {
+              sm: '6px',
+              DEFAULT: '8px',
+              md: '10px',
+              lg: '12px',
+              xl: '16px',
+              full: '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              'section-sm': '48px',
+              'section-lg': '72px',
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'sans-serif'],
+              headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+              title: ['"Plus Jakarta Sans"', 'sans-serif'],
+              body: ['"Plus Jakarta Sans"', 'sans-serif'],
+              label: ['"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"Red Hat Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+              'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+              'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+              'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+              'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+              'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+              'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+              'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+              'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+              'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            },
+            transitionDuration: {
+              'state-change': '150ms',
+              'accordion-toggle': '200ms',
+            },
+            transitionDelay: {
+              'state-change': '0ms',
+              'accordion-toggle': '0ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+      <!-- 1. Top Navigation Bar (Transparent at Hero, White on Scroll) -->
+      <header
+        id="main-navbar"
+        class="fixed top-0 left-0 right-0 z-40 border-b border-transparent bg-transparent text-white transition-all duration-300"
+      >
+        <div
+          id="nav-inner"
+          class="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-section-sm py-gutter-md transition-all duration-300"
+        >
+          <a
+            href="#top"
+            class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-accent rounded-full"
+          >
+            <img
+              id="nav-logo-img"
+              src="/images/ahp-logo.png"
+              alt="Logo AHP Form Studio"
+              class="h-6 w-6 object-contain transition duration-300"
+            />
+            <span id="nav-brand-text" class="font-title text-[17px] font-bold text-white transition-colors duration-300">
+              AHP Form Studio
+            </span>
+          </a>
+
+          <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-xl">
+            <a
+              href="#fitur"
+              class="nav-link font-label text-label-lg text-white/90 hover:text-white transition-colors duration-state-change"
+            >
+              Fitur
+            </a>
+            <a
+              href="#cara-kerja"
+              class="nav-link font-label text-label-lg text-white/90 hover:text-white transition-colors duration-state-change"
+            >
+              Cara Kerja
+            </a>
+            <a
+              href="#studi-kasus"
+              class="nav-link font-label text-label-lg text-white/90 hover:text-white transition-colors duration-state-change"
+            >
+              Studi Kasus
+            </a>
+            <a
+              href="#faq"
+              class="nav-link font-label text-label-lg text-white/90 hover:text-white transition-colors duration-state-change"
+            >
+              FAQ
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a
+              href="/forms.html"
+              class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-cyan-accent px-gutter-md py-2 text-white shadow-sm transition-opacity duration-state-change hover:opacity-90"
+            >
+              <span class="font-label text-label-lg">Buka Aplikasi</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="flex-1">
+        <!-- 2. Hero Section (Rich Deep Orange + Faceted Low-Poly SVG + White Text + Cyan Pill CTA) -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c] pt-28 lg:pt-36 pb-28 text-white">
+          <!-- Geometric low-poly facet overlay -->
+          <svg
+            viewBox="0 0 1440 600"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+          >
+            <polygon points="0,0 360,0 210,240" fill="#fb923c" fill-opacity="0.35"></polygon>
+            <polygon points="360,0 780,110 210,240" fill="#c2410c" fill-opacity="0.55"></polygon>
+            <polygon points="780,110 1160,0 1440,0 1180,260" fill="#f97316" fill-opacity="0.4"></polygon>
+            <polygon points="1180,260 1440,0 1440,380" fill="#9a3412" fill-opacity="0.45"></polygon>
+            <polygon points="0,240 210,240 420,480 0,600" fill="#9a3412" fill-opacity="0.4"></polygon>
+            <polygon points="210,240 780,110 620,420 420,480" fill="#ea580c" fill-opacity="0.5"></polygon>
+            <polygon points="780,110 1180,260 940,520 620,420" fill="#c2410c" fill-opacity="0.45"></polygon>
+            <polygon points="1180,260 1440,380 1440,600 940,520" fill="#ea580c" fill-opacity="0.4"></polygon>
+          </svg>
+
+          <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-section-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+              <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+                <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-white text-balance drop-shadow-sm">
+                  Keputusan AHP Lebih Cepat &amp; Objektif
+                </h1>
+
+                <p class="font-body text-body-lg text-white/90 text-pretty max-w-prose">
+                  Buat kuesioner berpasangan, hitung bobot &amp; Consistency Ratio (CR) otomatis, hingga uji sensitivitas dalam satu workspace.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                  <a
+                    href="/forms.html"
+                    class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cyan-accent px-gutter-lg py-3 text-white shadow-lg transition-opacity duration-state-change hover:opacity-90"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                    <span class="font-label text-label-lg">Mulai Buat Kuesioner</span>
+                  </a>
+                  <a
+                    href="/workspace.html"
+                    class="inline-flex items-center justify-center rounded-full border border-white/75 bg-transparent px-gutter-lg py-3 text-white shadow-sm transition-colors duration-state-change hover:bg-white/15"
+                  >
+                    <span class="font-label text-label-lg">Coba Data Preset</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Hero Visual: Browser-window UI Mockup -->
+              <div class="lg:col-span-6">
+                <div class="overflow-hidden rounded-3xl border border-orange-soft/50 bg-surface-card shadow-2xl">
+                  <!-- Browser Chrome -->
+                  <div class="flex items-center justify-between border-b border-border-subtle bg-surface-tint px-gutter-md py-2.5">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <span class="h-2.5 w-2.5 rounded-full bg-orange-accent"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-cyan-accent"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-border-subtle"></span>
+                    </div>
+                    <span class="font-mono text-mono-sm text-text-muted truncate px-2">
+                      workspace.ahpform.studio/ojek-online
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-cyan-soft px-2.5 py-0.5 text-on-cyan-soft shrink-0">
+                      <span class="font-label text-label-sm">Live</span>
+                    </span>
+                  </div>
+
+                  <!-- Workspace Body -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12">
+                    <!-- Charcoal Sidebar -->
+                    <aside class="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-border-dark bg-cobalt-deep p-gutter-md text-on-cobalt-deep flex flex-col justify-between gap-gutter-lg">
+                      <div class="flex flex-col gap-gutter-md">
+                        <div class="flex items-center gap-gutter-sm border-b border-border-dark pb-gutter-sm">
+                          <span class="h-2.5 w-2.5 rounded-full bg-cyan-accent" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm text-on-cobalt-deep">Pemilihan Ojek Online</span>
+                        </div>
+                        <ul class="flex flex-col gap-1">
+                          <li class="flex items-center gap-gutter-sm rounded-full px-2.5 py-2 text-text-muted-dark">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">account_tree</span>
+                            <span class="font-label text-label-sm">Model Hierarki</span>
+                          </li>
+                          <li class="flex items-center gap-gutter-sm rounded-full px-2.5 py-2 text-text-muted-dark">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">fact_check</span>
+                            <span class="font-label text-label-sm">Kuesioner (55)</span>
+                          </li>
+                          <li class="flex items-center gap-gutter-sm rounded-full bg-cyan-accent px-2.5 py-2 text-on-cyan-accent">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">analytics</span>
+                            <span class="font-label text-label-sm">Hasil &amp; Uji CR</span>
+                          </li>
+                          <li class="flex items-center gap-gutter-sm rounded-full px-2.5 py-2 text-text-muted-dark">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">tune</span>
+                            <span class="font-label text-label-sm">Sensitivity Lab</span>
+                          </li>
+                          <li class="flex items-center gap-gutter-sm rounded-full px-2.5 py-2 text-text-muted-dark">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">grid_on</span>
+                            <span class="font-label text-label-sm">Supermatrix</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="rounded-xl border border-border-dark bg-border-dark p-2.5">
+                        <span class="font-label text-label-sm text-text-muted-dark block">Metode Agregasi</span>
+                        <span class="font-mono text-mono-sm text-cyan-soft">AIJ Geometric Mean</span>
+                      </div>
+                    </aside>
+
+                    <!-- Dashboard Area -->
+                    <div class="sm:col-span-8 bg-surface-card p-gutter-md flex flex-col gap-gutter-md">
+                      <!-- KPI Row -->
+                      <div class="grid grid-cols-2 gap-gutter-sm">
+                        <div class="rounded-xl border border-border-cobalt bg-surface-cyan p-3 flex flex-col gap-1">
+                          <span class="font-label text-label-sm text-on-cyan-soft">Uji Konsistensi</span>
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-mono text-mono-md text-on-surface tabular-nums">CR = 0.019</span>
+                            <span class="rounded-full bg-cyan-soft px-2 py-0.5 text-on-cyan-soft">
+                              <span class="font-label text-label-sm">Valid</span>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="rounded-xl border border-border-orange bg-surface-warm p-3 flex flex-col gap-1">
+                          <span class="font-label text-label-sm text-on-orange-soft">Data Bersih</span>
+                          <span class="font-mono text-mono-md text-on-surface tabular-nums">55 Responden Valid</span>
+                        </div>
+                      </div>
+
+                      <!-- Criteria Weight Bar Chart -->
+                      <div class="rounded-xl border border-border-subtle p-3 flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                          <span class="font-label text-label-sm text-on-surface">Bobot Prioritas Kriteria</span>
+                          <span class="font-mono text-mono-sm text-text-muted">Eigenvector</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                          <div class="flex flex-col gap-1">
+                            <div class="flex justify-between">
+                              <span class="font-label text-label-sm text-text-secondary">Tarif &amp; Promo</span>
+                              <span class="font-mono text-mono-sm text-on-surface tabular-nums">34.2%</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-surface-tint overflow-hidden">
+                              <div class="h-2 rounded-full bg-orange-accent" style="width: 34.2%;"></div>
+                            </div>
+                          </div>
+                          <div class="flex flex-col gap-1">
+                            <div class="flex justify-between">
+                              <span class="font-label text-label-sm text-text-secondary">Kecepatan Jemput</span>
+                              <span class="font-mono text-mono-sm text-on-surface tabular-nums">28.5%</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-surface-tint overflow-hidden">
+                              <div class="h-2 rounded-full bg-cyan-accent" style="width: 28.5%;"></div>
+                            </div>
+                          </div>
+                          <div class="flex flex-col gap-1">
+                            <div class="flex justify-between">
+                              <span class="font-label text-label-sm text-text-secondary">Keamanan &amp; Layanan</span>
+                              <span class="font-mono text-mono-sm text-on-surface tabular-nums">22.1%</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-surface-tint overflow-hidden">
+                              <div class="h-2 rounded-full bg-primary" style="width: 22.1%;"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Ranking Cards -->
+                      <div class="grid grid-cols-3 gap-gutter-sm">
+                        <div class="rounded-xl border border-orange-accent bg-orange-soft p-2.5 flex flex-col gap-0.5">
+                          <span class="font-label text-label-sm text-on-orange-soft">#1 Grab</span>
+                          <span class="font-mono text-mono-md text-on-orange-soft tabular-nums">35.8%</span>
+                        </div>
+                        <div class="rounded-xl border border-border-cobalt bg-cyan-soft p-2.5 flex flex-col gap-0.5">
+                          <span class="font-label text-label-sm text-on-cyan-soft">#2 Gojek</span>
+                          <span class="font-mono text-mono-md text-on-surface tabular-nums">33.2%</span>
+                        </div>
+                        <div class="rounded-xl border border-border-subtle bg-surface-tint p-2.5 flex flex-col gap-0.5">
+                          <span class="font-label text-label-sm text-text-secondary">#3 Maxim</span>
+                          <span class="font-mono text-mono-md text-on-surface tabular-nums">31.0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deep Multi-Crest Organic Wave transitioning into Cool Mist (#f1f5f9) -->
+          <svg
+            viewBox="0 0 1440 160"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 z-20 h-28 w-full"
+          >
+            <path
+              d="M0,72 C180,145 360,15 580,82 C800,148 1020,18 1240,78 C1340,104 1400,82 1440,64 L1440,160 L0,160 Z"
+              fill="#f1f5f9"
+              fill-opacity="0.28"
+            ></path>
+            <path
+              d="M0,92 C210,160 410,28 650,96 C890,160 1100,32 1310,92 C1375,110 1415,98 1440,84 L1440,160 L0,160 Z"
+              fill="#f1f5f9"
+            ></path>
+          </svg>
+        </section>
+
+        <!-- 3. Fitur Utama (Cool Mist Surface + Accented Cyan & Orange Bento Cards) -->
+        <section id="fitur" class="relative bg-surface-tint pt-section-sm pb-28">
+          <div class="mx-auto max-w-6xl px-4 sm:px-section-sm flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Semua Modul Analisis AHP dalam Satu Tempat
+              </h2>
+              <p class="font-body text-body-md text-text-secondary">
+                Dirancang untuk alur kerja penelitian dan pengambilan keputusan yang presisi dari pengumpulan data hingga publikasi.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+              <!-- Bento 1: Model Hierarki Visual (7 cols, White Card) -->
+              <article class="lg:col-span-7 h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">Model Hierarki Visual</h3>
+                  <p class="font-body text-body-md text-text-secondary text-pretty">
+                    Susun struktur Goal, Kriteria, dan Alternatif secara interaktif.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-border-cobalt bg-surface-cyan p-gutter-md flex flex-col items-center gap-3">
+                  <div class="rounded-full bg-primary px-4 py-1.5 text-on-primary">
+                    <span class="font-label text-label-sm">Goal: Pemilihan Ojek Online</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-gutter-sm w-full">
+                    <div class="rounded-xl border border-orange-accent bg-orange-soft px-2.5 py-1.5 text-center">
+                      <span class="font-label text-label-sm text-on-orange-soft">K1: Tarif</span>
+                    </div>
+                    <div class="rounded-xl border border-border-cobalt bg-surface-card px-2.5 py-1.5 text-center">
+                      <span class="font-label text-label-sm text-on-cyan-soft">K2: Kecepatan</span>
+                    </div>
+                    <div class="rounded-xl border border-border-cobalt bg-surface-card px-2.5 py-1.5 text-center">
+                      <span class="font-label text-label-sm text-on-cyan-soft">K3: Keamanan</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-gutter-sm w-full">
+                    <div class="rounded-xl border border-border-subtle bg-surface-card px-2 py-1 text-center">
+                      <span class="font-mono text-mono-sm text-text-secondary">Alt 1: Grab</span>
+                    </div>
+                    <div class="rounded-xl border border-border-subtle bg-surface-card px-2 py-1 text-center">
+                      <span class="font-mono text-mono-sm text-text-secondary">Alt 2: Gojek</span>
+                    </div>
+                    <div class="rounded-xl border border-border-subtle bg-surface-card px-2 py-1 text-center">
+                      <span class="font-mono text-mono-sm text-text-secondary">Alt 3: Maxim</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Bento 2: Desain Kuesioner & Link Responden (5 cols, Featured Vibrant Cyan Card) -->
+              <article class="lg:col-span-5 h-full rounded-3xl bg-cyan-accent p-gutter-lg text-white shadow-[0_14px_34px_-6px_rgba(15,23,42,0.16),0_4px_12px_-2px_rgba(15,23,42,0.08)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.22),0_8px_18px_-4px_rgba(15,23,42,0.10)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-white">
+                    Desain Kuesioner &amp; Link Responden
+                  </h3>
+                  <p class="font-body text-body-md text-white/95 text-pretty">
+                    Buat form perbandingan AHP dan bagikan link siap isi dengan sinkronisasi Cloud/Google Sheets.
+                  </p>
+                </div>
+                <div class="rounded-xl bg-surface-card p-gutter-md flex flex-col gap-2.5 shadow-sm">
+                  <div class="flex items-center justify-between rounded-xl border border-border-cobalt bg-surface-cyan px-3 py-2">
+                    <span class="font-mono text-mono-sm text-on-surface">ahpform.studio/f/spk-2026</span>
+                    <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">content_copy</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-on-cyan-soft">
+                      <span class="h-2 w-2 rounded-full bg-orange-accent" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm">Google Sheets Tersinkron</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-orange-soft tabular-nums">55 Masuk</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Bento 3: Perbandingan Berpasangan 4 Mode (5 cols, White Card) -->
+              <article class="lg:col-span-5 h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">
+                    Perbandingan Berpasangan 4 Mode
+                  </h3>
+                  <p class="font-body text-body-md text-text-secondary text-pretty">
+                    Dukungan mode Matrix, Questionnaire, Graphical, Verbal, serta Ratings Mode.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-border-subtle bg-surface-tint p-gutter-md flex flex-col gap-2">
+                  <div class="grid grid-cols-4 gap-1 rounded-full border border-border-cobalt bg-surface-card p-1">
+                    <span class="rounded-full bg-cyan-accent py-1 text-center text-on-cyan-accent">
+                      <span class="font-label text-label-sm">Matrix</span>
+                    </span>
+                    <span class="py-1 text-center text-text-secondary">
+                      <span class="font-label text-label-sm">Form</span>
+                    </span>
+                    <span class="py-1 text-center text-text-secondary">
+                      <span class="font-label text-label-sm">Grafik</span>
+                    </span>
+                    <span class="py-1 text-center text-text-secondary">
+                      <span class="font-label text-label-sm">Verbal</span>
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between px-1">
+                    <span class="font-label text-label-sm text-text-muted">Skala Saaty 1–9</span>
+                    <span class="font-mono text-mono-sm text-on-orange-soft">+ Ratings Mode</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Bento 4: Sensitivity Lab & Rank Reversal (7 cols, White Card) -->
+              <article class="lg:col-span-7 h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">Sensitivity Lab &amp; Rank Reversal</h3>
+                  <p class="font-body text-body-md text-text-secondary text-pretty">
+                    Simulasi perubahan bobot kriteria secara real-time untuk mendeteksi titik balik peringkat.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-border-orange bg-surface-warm p-gutter-md flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface">Simulasi Bobot Tarif &amp; Promo</span>
+                    <span class="font-mono text-mono-sm text-on-orange-soft tabular-nums">34.2% → 48.0%</span>
+                  </div>
+                  <div class="relative h-2.5 w-full rounded-full bg-surface-card">
+                    <div class="h-2.5 rounded-full bg-orange-accent" style="width: 48%;"></div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-text-muted">Titik Balik Peringkat</span>
+                    <span class="rounded-full bg-cyan-soft px-2.5 py-0.5 text-on-cyan-soft">
+                      <span class="font-mono text-mono-sm">Stabil (#1 Grab)</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Bento 5: Impor Excel & Strict Data Cleaning (6 cols, Featured Vibrant Orange Card) -->
+              <article class="lg:col-span-6 h-full rounded-3xl bg-orange-accent p-gutter-lg text-on-orange-accent shadow-[0_14px_34px_-6px_rgba(15,23,42,0.16),0_4px_12px_-2px_rgba(15,23,42,0.08)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.22),0_8px_18px_-4px_rgba(15,23,42,0.10)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-orange-accent">
+                    Impor Excel &amp; Strict Data Cleaning
+                  </h3>
+                  <p class="font-body text-body-md text-on-orange-accent text-pretty">
+                    Unggah .xlsx/.xls/.csv dan bersihkan data responden otomatis beserta audit CR individu.
+                  </p>
+                </div>
+                <div class="grid grid-cols-3 gap-gutter-sm rounded-xl bg-surface-card p-gutter-md shadow-sm">
+                  <div class="rounded-xl border border-border-subtle bg-surface-tint p-2.5 text-center">
+                    <span class="font-mono text-mono-md text-on-surface tabular-nums block">58</span>
+                    <span class="font-label text-label-sm text-text-muted">Total Baris</span>
+                  </div>
+                  <div class="rounded-xl border border-border-subtle bg-surface-tint p-2.5 text-center">
+                    <span class="font-mono text-mono-md text-error tabular-nums block">3</span>
+                    <span class="font-label text-label-sm text-text-muted">Tidak Valid</span>
+                  </div>
+                  <div class="rounded-xl border border-border-cobalt bg-cyan-soft p-2.5 text-center">
+                    <span class="font-mono text-mono-md text-on-cyan-soft tabular-nums block">55</span>
+                    <span class="font-label text-label-sm text-on-cyan-soft">Data Bersih</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Bento 6: Supermatrix & Export Lengkap (6 cols, White Card) -->
+              <article class="lg:col-span-6 h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">Supermatrix &amp; Export Lengkap</h3>
+                  <p class="font-body text-body-md text-text-secondary text-pretty">
+                    Unweighted, Weighted, dan Limit Supermatrix, plus ekspor ke Excel, PNG/SVG, Markdown, LaTeX, dan JSON.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-border-subtle bg-surface-tint p-gutter-md flex flex-wrap items-center gap-gutter-sm">
+                  <span class="rounded-full border border-border-cobalt bg-surface-card px-3 py-1.5">
+                    <span class="font-mono text-mono-sm text-on-cyan-soft">.xlsx</span>
+                  </span>
+                  <span class="rounded-full border border-border-cobalt bg-surface-card px-3 py-1.5">
+                    <span class="font-mono text-mono-sm text-on-cyan-soft">PNG / SVG</span>
+                  </span>
+                  <span class="rounded-full border border-border-cobalt bg-surface-card px-3 py-1.5">
+                    <span class="font-mono text-mono-sm text-on-cyan-soft">Markdown</span>
+                  </span>
+                  <span class="rounded-full border border-orange-accent bg-orange-soft px-3 py-1.5">
+                    <span class="font-mono text-mono-sm text-on-orange-soft">LaTeX</span>
+                  </span>
+                  <span class="rounded-full border border-border-cobalt bg-surface-card px-3 py-1.5">
+                    <span class="font-mono text-mono-sm text-on-cyan-soft">JSON</span>
+                  </span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Organic Wave transitioning into White (#ffffff) -->
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 h-20 w-full"
+          >
+            <path
+              d="M0,56 C280,10 560,112 860,52 C1100,6 1280,96 1440,48 L1440,120 L0,120 Z"
+              fill="#ffffff"
+            ></path>
+          </svg>
+        </section>
+
+        <!-- 5. Cara Kerja (1-Column Steps on Left + Interactive Preview on Right) -->
+        <section id="cara-kerja" class="bg-surface pt-section-sm pb-section-sm">
+          <div class="mx-auto max-w-6xl px-4 sm:px-section-sm flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Dari Kuesioner hingga Laporan dalam 4 Langkah
+              </h2>
+            </div>
+
+            <div id="how-it-works-grid" class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+              <!-- Dashed Connector SVG (Desktop) -->
+              <svg
+                id="step-connector-svg"
+                aria-hidden="true"
+                class="pointer-events-none hidden lg:block absolute inset-0 h-full w-full z-20 overflow-visible"
+              >
+                <path
+                  id="step-connector-path"
+                  d=""
+                  fill="none"
+                  stroke="#f97316"
+                  stroke-width="2.5"
+                  stroke-dasharray="7 6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+
+              <!-- Left Column: 1-Column Vertical Step Cards -->
+              <div class="relative z-10 lg:col-span-5 flex flex-col gap-4" id="how-it-works-steps">
+                <button
+                  type="button"
+                  data-step-trigger="1"
+                  aria-pressed="true"
+                  class="step-card group w-full text-left flex items-stretch overflow-hidden rounded-3xl bg-surface-card shadow-[0_14px_34px_-6px_rgba(15,23,42,0.16),0_4px_12px_-2px_rgba(15,23,42,0.06)] ring-2 ring-orange-bright/60 transition-all duration-300"
+                >
+                  <div class="w-16 sm:w-20 shrink-0 bg-gradient-to-br from-[#f97316] to-[#ea580c] text-white flex flex-col items-center justify-center gap-1 p-3">
+                    <span class="material-symbols-outlined text-2xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true">schema</span>
+                    <span class="font-mono text-mono-sm opacity-90">01</span>
+                  </div>
+                  <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center gap-1">
+                    <h3 class="font-title text-title-md text-on-surface">Susun Model</h3>
+                    <p class="font-body text-body-sm text-text-secondary text-pretty">
+                      Tentukan Goal, Kriteria, dan Alternatif.
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  data-step-trigger="2"
+                  aria-pressed="false"
+                  class="step-card group w-full text-left flex items-stretch overflow-hidden rounded-3xl bg-surface-card opacity-80 hover:opacity-100 shadow-[0_14px_34px_-6px_rgba(15,23,42,0.12),0_4px_12px_-2px_rgba(15,23,42,0.05)] transition-all duration-300"
+                >
+                  <div class="w-16 sm:w-20 shrink-0 bg-gradient-to-br from-[#06b6d4] to-[#0284c7] text-white flex flex-col items-center justify-center gap-1 p-3">
+                    <span class="material-symbols-outlined text-2xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true">share</span>
+                    <span class="font-mono text-mono-sm opacity-90">02</span>
+                  </div>
+                  <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center gap-1">
+                    <h3 class="font-title text-title-md text-on-surface">Kumpulkan Data</h3>
+                    <p class="font-body text-body-sm text-text-secondary text-pretty">
+                      Sebar link kuesioner atau impor Excel.
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  data-step-trigger="3"
+                  aria-pressed="false"
+                  class="step-card group w-full text-left flex items-stretch overflow-hidden rounded-3xl bg-surface-card opacity-80 hover:opacity-100 shadow-[0_14px_34px_-6px_rgba(15,23,42,0.12),0_4px_12px_-2px_rgba(15,23,42,0.05)] transition-all duration-300"
+                >
+                  <div class="w-16 sm:w-20 shrink-0 bg-gradient-to-br from-[#f97316] to-[#ea580c] text-white flex flex-col items-center justify-center gap-1 p-3">
+                    <span class="material-symbols-outlined text-2xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true">query_stats</span>
+                    <span class="font-mono text-mono-sm opacity-90">03</span>
+                  </div>
+                  <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center gap-1">
+                    <h3 class="font-title text-title-md text-on-surface">Analisis &amp; Uji CR</h3>
+                    <p class="font-body text-body-sm text-text-secondary text-pretty">
+                      Cek bobot, supermatrix, &amp; sensitivitas.
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  data-step-trigger="4"
+                  aria-pressed="false"
+                  class="step-card group w-full text-left flex items-stretch overflow-hidden rounded-3xl bg-surface-card opacity-80 hover:opacity-100 shadow-[0_14px_34px_-6px_rgba(15,23,42,0.12),0_4px_12px_-2px_rgba(15,23,42,0.05)] transition-all duration-300"
+                >
+                  <div class="w-16 sm:w-20 shrink-0 bg-gradient-to-br from-[#06b6d4] to-[#0284c7] text-white flex flex-col items-center justify-center gap-1 p-3">
+                    <span class="material-symbols-outlined text-2xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true">file_download</span>
+                    <span class="font-mono text-mono-sm opacity-90">04</span>
+                  </div>
+                  <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center gap-1">
+                    <h3 class="font-title text-title-md text-on-surface">Export Laporan</h3>
+                    <p class="font-body text-body-sm text-text-secondary text-pretty">
+                      Unduh grafik &amp; tabel siap pakai.
+                    </p>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Right Column: Interactive Step Preview Panel -->
+              <div class="relative z-10 lg:col-span-7">
+                <div id="step-preview-window" class="overflow-hidden rounded-3xl bg-cobalt-deep p-2.5 shadow-[0_22px_50px_-10px_rgba(15,23,42,0.28)]">
+                  <!-- Top Window Bar -->
+                  <div class="flex items-center justify-between px-4 py-2.5 text-text-muted-dark">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <span class="h-2.5 w-2.5 rounded-full bg-orange-bright"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-cyan-accent"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>
+                    </div>
+                    <span id="preview-bar-title" class="font-mono text-mono-sm text-cyan-soft">
+                      01 · Model Builder Canvas
+                    </span>
+                    <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-mono-sm text-white/80">
+                      Preview
+                    </span>
+                  </div>
+
+                  <!-- Inner Viewport (Fixed Height so all 4 steps stay identical) -->
+                  <div class="rounded-2xl bg-surface-tint p-5 sm:p-6 h-[380px] overflow-y-auto flex flex-col justify-between">
+                    <!-- Panel 1: Model Hierarki -->
+                    <div data-step-panel="1" class="step-panel flex flex-col justify-between gap-5 h-full">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <span class="font-mono text-mono-sm text-orange-accent">KANVAS HIERARKI</span>
+                          <h4 class="font-title text-title-lg text-on-surface">Struktur Keputusan 3 Level</h4>
+                        </div>
+                        <span class="rounded-full bg-orange-soft px-3 py-1 font-mono text-mono-sm text-on-orange-soft">
+                          1 Goal · 4 Kriteria · 3 Alt
+                        </span>
+                      </div>
+
+                      <div class="rounded-2xl bg-surface-card p-5 shadow-sm flex flex-col items-center gap-4">
+                        <div class="rounded-full bg-cobalt-deep px-5 py-2 text-white font-label text-label-sm shadow-sm">
+                          Goal: Pemilihan Vendor Cloud
+                        </div>
+                        <div class="h-4 w-0.5 bg-border-subtle"></div>
+                        <div class="grid grid-cols-3 gap-2.5 w-full">
+                          <div class="rounded-xl bg-surface-warm p-2.5 text-center border border-border-orange">
+                            <span class="font-label text-label-sm text-on-orange-soft block">K1 · Biaya</span>
+                            <span class="font-mono text-mono-sm text-text-muted">Bobot 0.42</span>
+                          </div>
+                          <div class="rounded-xl bg-surface-cyan p-2.5 text-center border border-border-cobalt">
+                            <span class="font-label text-label-sm text-on-cyan-soft block">K2 · Uptime</span>
+                            <span class="font-mono text-mono-sm text-text-muted">Bobot 0.35</span>
+                          </div>
+                          <div class="rounded-xl bg-surface-cyan p-2.5 text-center border border-border-cobalt">
+                            <span class="font-label text-label-sm text-on-cyan-soft block">K3 · Support</span>
+                            <span class="font-mono text-mono-sm text-text-muted">Bobot 0.23</span>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 w-full">
+                          <div class="rounded-xl bg-surface-tint px-3 py-2 text-center font-mono text-mono-sm text-text-secondary">
+                            Alt A
+                          </div>
+                          <div class="rounded-xl bg-surface-tint px-3 py-2 text-center font-mono text-mono-sm text-text-secondary">
+                            Alt B
+                          </div>
+                          <div class="rounded-xl bg-surface-tint px-3 py-2 text-center font-mono text-mono-sm text-text-secondary">
+                            Alt C
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Panel 2: Kumpulkan Data -->
+                    <div data-step-panel="2" class="step-panel hidden flex-col justify-between gap-5 h-full">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <span class="font-mono text-mono-sm text-primary">PENGUMPULAN DATA</span>
+                          <h4 class="font-title text-title-lg text-on-surface">Link Kuesioner &amp; Impor Excel</h4>
+                        </div>
+                        <span class="rounded-full bg-cyan-soft px-3 py-1 font-mono text-mono-sm text-on-cyan-soft">
+                          Strict Cleaning Aktif
+                        </span>
+                      </div>
+
+                      <div class="flex flex-col gap-3">
+                        <div class="rounded-2xl bg-surface-card p-4 shadow-sm flex items-center justify-between gap-3">
+                          <div class="flex items-center gap-3 min-w-0">
+                            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-soft text-on-cyan-soft">
+                              <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                            </span>
+                            <div class="truncate">
+                              <span class="font-label text-label-sm text-text-muted block">Link Responden Siap Sebar</span>
+                              <span class="font-mono text-mono-sm text-on-surface">ahpform.studio/form.html?q=spk-2026</span>
+                            </div>
+                          </div>
+                          <span class="rounded-full bg-cyan-accent px-3 py-1 font-label text-label-sm text-white shrink-0">
+                            Salin
+                          </span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                          <div class="rounded-2xl bg-surface-card p-4 shadow-sm text-center">
+                            <span class="font-mono text-headline-md text-on-surface block tabular-nums">55</span>
+                            <span class="font-label text-label-sm text-on-cyan-soft">Responden Valid</span>
+                          </div>
+                          <div class="rounded-2xl bg-surface-card p-4 shadow-sm text-center">
+                            <span class="font-mono text-headline-md text-orange-accent block tabular-nums">19</span>
+                            <span class="font-label text-label-sm text-text-muted">Baris Kosong</span>
+                          </div>
+                          <div class="rounded-2xl bg-surface-card p-4 shadow-sm text-center">
+                            <span class="font-mono text-headline-md text-error block tabular-nums">1</span>
+                            <span class="font-label text-label-sm text-text-muted">Non-Target</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Panel 3: Analisis & Uji CR -->
+                    <div data-step-panel="3" class="step-panel hidden flex-col justify-between gap-5 h-full">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <span class="font-mono text-mono-sm text-orange-accent">EIGENVECTOR &amp; KONSISTENSI</span>
+                          <h4 class="font-title text-title-lg text-on-surface">Matriks Perbandingan &amp; Uji CR</h4>
+                        </div>
+                        <span class="rounded-full bg-emerald-100 px-3 py-1 font-mono text-mono-sm text-emerald-800">
+                          CR = 0.019 (Valid)
+                        </span>
+                      </div>
+
+                      <div class="rounded-2xl bg-surface-card p-4 shadow-sm flex flex-col gap-3">
+                        <div class="grid grid-cols-4 gap-2 text-center font-mono text-mono-sm">
+                          <div class="rounded-lg bg-surface-tint py-2 font-semibold text-text-muted">Kriteria</div>
+                          <div class="rounded-lg bg-surface-tint py-2 font-semibold text-on-surface">K1</div>
+                          <div class="rounded-lg bg-surface-tint py-2 font-semibold text-on-surface">K2</div>
+                          <div class="rounded-lg bg-surface-tint py-2 font-semibold text-on-surface">K3</div>
+
+                          <div class="rounded-lg bg-surface-tint py-2 font-semibold text-on-surface">K1</div>
+                          <div class="rounded-lg bg-orange-soft py-2 text-on-orange-soft">1.00</div>
+                          <div class="rounded-lg bg-surface-card border border-border-subtle py-2">3.00</div>
+                          <div class="rounded-lg bg-surface-card border border-border-subtle py-2">5.00</div>
+
+                          <div class="rounded-lg bg-surface-tint py-2 font-semibold text-on-surface">K2</div>
+                          <div class="rounded-lg bg-surface-card border border-border-subtle py-2">0.33</div>
+                          <div class="rounded-lg bg-cyan-soft py-2 text-on-cyan-soft">1.00</div>
+                          <div class="rounded-lg bg-surface-card border border-border-subtle py-2">2.00</div>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-border-subtle pt-3">
+                          <span class="font-label text-label-sm text-text-secondary">Batas Konsistensi Saaty: CR ≤ 0.10</span>
+                          <span class="font-mono text-mono-sm text-primary">λmax = 3.038</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Panel 4: Export Laporan -->
+                    <div data-step-panel="4" class="step-panel hidden flex-col justify-between gap-5 h-full">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <span class="font-mono text-mono-sm text-primary">LAPORAN &amp; PUBLIKASI</span>
+                          <h4 class="font-title text-title-lg text-on-surface">Export Multi-Format Siap Pakai</h4>
+                        </div>
+                        <span class="rounded-full bg-cyan-soft px-3 py-1 font-mono text-mono-sm text-on-cyan-soft">
+                          1-Klik Unduh
+                        </span>
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-3">
+                        <div class="rounded-2xl bg-surface-card p-4 shadow-sm flex items-center gap-3">
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 font-mono text-mono-sm font-bold">
+                            XLS
+                          </span>
+                          <div>
+                            <span class="font-title text-title-md text-on-surface block">Excel Multi-Sheet</span>
+                            <span class="font-body text-body-sm text-text-muted">Matriks, CR, &amp; Ranking</span>
+                          </div>
+                        </div>
+                        <div class="rounded-2xl bg-surface-card p-4 shadow-sm flex items-center gap-3">
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-soft text-on-orange-soft font-mono text-mono-sm font-bold">
+                            TEX
+                          </span>
+                          <div>
+                            <span class="font-title text-title-md text-on-surface block">Tabel LaTeX</span>
+                            <span class="font-body text-body-sm text-text-muted">Siap tempel ke jurnal</span>
+                          </div>
+                        </div>
+                        <div class="rounded-2xl bg-surface-card p-4 shadow-sm flex items-center gap-3">
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-soft text-on-cyan-soft font-mono text-mono-sm font-bold">
+                            SVG
+                          </span>
+                          <div>
+                            <span class="font-title text-title-md text-on-surface block">Grafik PNG / SVG</span>
+                            <span class="font-body text-body-sm text-text-muted">Resolusi tinggi tajam</span>
+                          </div>
+                        </div>
+                        <div class="rounded-2xl bg-surface-card p-4 shadow-sm flex items-center gap-3">
+                          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 font-mono text-mono-sm font-bold">
+                            MD
+                          </span>
+                          <div>
+                            <span class="font-title text-title-md text-on-surface block">Markdown &amp; JSON</span>
+                            <span class="font-body text-body-sm text-text-muted">Backup proyek penuh</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Studi Kasus Bawaan (Rich Deep Orange Wave Band + Cyan Showcase Card) -->
+        <section
+          id="studi-kasus"
+          class="relative overflow-hidden bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c] py-28 lg:py-36 text-white"
+        >
+          <!-- Deep Multi-Crest Top Organic White Wave -->
+          <svg
+            viewBox="0 0 1440 140"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 z-10 h-24 w-full"
+          >
+            <path
+              d="M0,0 L1440,0 L1440,68 C1240,126 1020,16 780,82 C540,142 300,24 0,76 Z"
+              fill="#ffffff"
+              fill-opacity="0.3"
+            ></path>
+            <path
+              d="M0,0 L1440,0 L1440,52 C1210,116 990,8 750,70 C510,130 270,12 0,60 Z"
+              fill="#ffffff"
+            ></path>
+          </svg>
+
+          <!-- Subtle Faceted Texture -->
+          <svg
+            viewBox="0 0 1440 500"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 h-full w-full opacity-50"
+          >
+            <polygon points="0,80 380,200 140,460" fill="#fb923c" fill-opacity="0.35"></polygon>
+            <polygon points="1020,40 1440,180 1160,440" fill="#9a3412" fill-opacity="0.45"></polygon>
+          </svg>
+
+          <div class="relative z-20 mx-auto max-w-6xl px-4 sm:px-section-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+              <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-white text-balance drop-shadow-sm">
+                  Contoh Hasil Analisis: Pemilihan Aplikasi Ojek Online
+                </h2>
+                <p class="font-body text-body-md text-white/90 text-pretty">
+                  Telusuri dataset preset lengkap mulai dari matriks perbandingan berpasangan, agregasi responden, hingga peringkat akhir alternatif.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="rounded-full bg-surface-card px-3.5 py-1.5 shadow-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums">55 Responden Valid</span>
+                  </span>
+                  <span class="rounded-full bg-cyan-soft px-3.5 py-1.5 shadow-sm">
+                    <span class="font-mono text-mono-sm text-on-cyan-soft tabular-nums">CR Kriteria: 0.019 (Valid)</span>
+                  </span>
+                </div>
+                <a
+                  href="/workspace.html"
+                  class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cyan-accent px-gutter-lg py-3 text-white shadow-lg transition-opacity duration-state-change hover:opacity-90"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                  <span class="font-label text-label-lg">Buka Studi Kasus di Workspace</span>
+                </a>
+              </div>
+
+              <div class="lg:col-span-6 overflow-hidden rounded-3xl bg-surface-card shadow-2xl">
+                <div class="bg-cyan-accent px-gutter-lg py-gutter-md flex items-center justify-between text-on-cyan-accent">
+                  <span class="font-title text-title-md">Peringkat Akhir Alternatif</span>
+                  <span class="font-mono text-mono-sm">Total = 100%</span>
+                </div>
+
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="rounded-xl border border-orange-accent bg-surface-warm p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-orange-soft text-on-orange-soft">
+                          <span class="font-label text-label-sm">1</span>
+                        </span>
+                        <span class="font-title text-title-md text-on-surface">#1 Grab</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-orange-soft tabular-nums">35.8%</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full bg-surface-card overflow-hidden">
+                      <div class="h-2.5 rounded-full bg-orange-accent" style="width: 35.8%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl border border-border-cobalt bg-surface-cyan p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-soft text-on-cyan-soft">
+                          <span class="font-label text-label-sm">2</span>
+                        </span>
+                        <span class="font-title text-title-md text-on-surface">#2 Gojek</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-cyan-soft tabular-nums">33.2%</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full bg-surface-card overflow-hidden">
+                      <div class="h-2.5 rounded-full bg-cyan-accent" style="width: 33.2%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl border border-border-subtle bg-surface-tint p-gutter-md flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-surface-card text-text-secondary">
+                          <span class="font-label text-label-sm">3</span>
+                        </span>
+                        <span class="font-title text-title-md text-on-surface">#3 Maxim</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums">31.0%</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full bg-surface-card overflow-hidden">
+                      <div class="h-2.5 rounded-full bg-primary" style="width: 31.0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deep Multi-Crest Bottom Organic Wave transitioning into Warm Cream (#fff7ed) -->
+          <svg
+            viewBox="0 0 1440 140"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 z-10 h-24 w-full"
+          >
+            <path
+              d="M0,48 C240,124 480,14 760,82 C1020,142 1260,24 1440,64 L1440,140 L0,140 Z"
+              fill="#fff7ed"
+              fill-opacity="0.3"
+            ></path>
+            <path
+              d="M0,66 C270,136 510,28 790,94 C1050,150 1280,38 1440,78 L1440,140 L0,140 Z"
+              fill="#fff7ed"
+            ></path>
+          </svg>
+        </section>
+
+        <!-- 7. Target Pengguna (Warm Cream Ground + Wave into White) -->
+        <section class="relative bg-surface-warm pt-section-sm pb-28">
+          <div class="mx-auto max-w-6xl px-4 sm:px-section-sm flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Dirancang untuk Akademisi dan Tim Pengambil Keputusan
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
+              <article class="h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-on-orange-soft">Bab IV &amp; Publikasi</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Mahasiswa &amp; Peneliti</h3>
+                  <p class="font-body text-body-md text-text-secondary">
+                    Skripsi, tugas SPK, publikasi jurnal.
+                  </p>
+                </div>
+                <div class="border-t border-border-orange pt-gutter-sm flex items-center justify-between">
+                  <span class="font-label text-label-sm text-text-muted">Luaran Utama</span>
+                  <span class="font-mono text-mono-sm text-on-orange-soft">Tabel LaTeX &amp; Uji CR</span>
+                </div>
+              </article>
+
+              <article class="h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-on-cyan-soft">Perkuliahan SPK</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Dosen &amp; Akademisi</h3>
+                  <p class="font-body text-body-md text-text-secondary">
+                    Simulasi pembelajaran interaktif AHP &amp; Supermatrix.
+                  </p>
+                </div>
+                <div class="border-t border-border-cobalt pt-gutter-sm flex items-center justify-between">
+                  <span class="font-label text-label-sm text-text-muted">Luaran Utama</span>
+                  <span class="font-mono text-mono-sm text-on-cyan-soft">Demo Supermatrix Live</span>
+                </div>
+              </article>
+
+              <article class="h-full rounded-3xl bg-surface-card p-gutter-lg shadow-[0_14px_34px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_46px_-8px_rgba(15,23,42,0.20),0_8px_18px_-4px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-on-orange-soft">Evaluasi Multi-Penilai</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Tim &amp; Organisasi</h3>
+                  <p class="font-body text-body-md text-text-secondary">
+                    Pengambilan keputusan bersama yang transparan.
+                  </p>
+                </div>
+                <div class="border-t border-border-orange pt-gutter-sm flex items-center justify-between">
+                  <span class="font-label text-label-sm text-text-muted">Luaran Utama</span>
+                  <span class="font-mono text-mono-sm text-on-orange-soft">Rekap Group AHP</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Organic Wave transitioning into White (#ffffff) -->
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 h-20 w-full"
+          >
+            <path
+              d="M0,48 C260,112 520,12 800,72 C1040,122 1260,18 1440,56 L1440,120 L0,120 Z"
+              fill="#ffffff"
+            ></path>
+          </svg>
+        </section>
+
+        <!-- 8. FAQ Accordion (Crisp White Ground + Wave into Sky-Cyan) -->
+        <section id="faq" class="relative bg-surface pt-section-sm pb-28">
+          <div class="mx-auto max-w-3xl px-4 sm:px-section-sm flex flex-col gap-gutter-xl">
+            <div class="text-center">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Pertanyaan yang Sering Diajukan
+              </h2>
+            </div>
+
+            <div class="divide-y divide-border-subtle/60 rounded-3xl bg-surface-card shadow-[0_16px_38px_-6px_rgba(15,23,42,0.15),0_4px_12px_-2px_rgba(15,23,42,0.06)]">
+              <details name="faq-group" class="group p-gutter-lg" open>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="font-title text-title-md text-on-surface">
+                    Apakah aplikasi ini perlu diinstal?
+                  </span>
+                  <span
+                    class="material-symbols-outlined text-primary transition-transform duration-accordion-toggle ease-accordion-toggle group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    expand_more
+                  </span>
+                </summary>
+                <div class="pt-gutter-md">
+                  <p class="font-body text-body-md text-text-secondary">
+                    Tidak perlu. AHP Form Studio berjalan 100% di browser modern sehingga Anda dapat langsung menyusun model, menyebar kuesioner, dan mengolah data tanpa instalasi perangkat lunak tambahan.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group p-gutter-lg">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="font-title text-title-md text-on-surface">
+                    Berapa batas Consistency Ratio (CR) yang valid?
+                  </span>
+                  <span
+                    class="material-symbols-outlined text-primary transition-transform duration-accordion-toggle ease-accordion-toggle group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    expand_more
+                  </span>
+                </summary>
+                <div class="pt-gutter-md">
+                  <p class="font-body text-body-md text-text-secondary">
+                    Sesuai standar metode AHP Thomas L. Saaty, matriks perbandingan dinyatakan konsisten apabila nilai Consistency Ratio (CR) ≤ 0.10 (10%). Sistem otomatis menandai matriks yang melebihi batas dan memberi saran perbaikan.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group p-gutter-lg">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="font-title text-title-md text-on-surface">
+                    Format file apa saja yang didukung untuk impor dan ekspor?
+                  </span>
+                  <span
+                    class="material-symbols-outlined text-primary transition-transform duration-accordion-toggle ease-accordion-toggle group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    expand_more
+                  </span>
+                </summary>
+                <div class="pt-gutter-md">
+                  <p class="font-body text-body-md text-text-secondary">
+                    Untuk impor data responden, Anda dapat mengunggah file Excel (.xlsx, .xls), .csv, atau sinkronisasi Google Sheets. Untuk ekspor hasil analisis dan grafik, tersedia format Excel, PNG/SVG, Markdown, LaTeX, dan JSON.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Organic Wave transitioning into Soft Sky-Cyan (#ecfeff) -->
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 h-20 w-full"
+          >
+            <path
+              d="M0,58 C300,8 600,114 920,50 C1140,8 1300,88 1440,44 L1440,120 L0,120 Z"
+              fill="#ecfeff"
+            ></path>
+          </svg>
+        </section>
+
+        <!-- 9. Final CTA Banner (Soft Sky-Cyan Tint flowing into Charcoal Footer Wave) -->
+        <section id="mulai" class="relative bg-surface-cyan pt-section-sm pb-28">
+          <div class="mx-auto max-w-6xl px-4 sm:px-section-sm">
+            <div class="rounded-3xl bg-surface-card p-8 sm:p-section-sm text-center flex flex-col items-center gap-gutter-lg shadow-[0_18px_42px_-6px_rgba(15,23,42,0.16),0_6px_16px_-2px_rgba(15,23,42,0.07)]">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance max-w-2xl">
+                Siap Mengolah Keputusan Secara Objektif?
+              </h2>
+              <a
+                href="/forms.html"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cyan-accent px-gutter-xl py-3.5 text-on-cyan-accent shadow-md transition-opacity duration-state-change hover:opacity-90"
+              >
+                <span class="font-label text-label-lg">Buka AHP Form Studio Sekarang</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Deep Multi-Crest Organic Wave into Charcoal Footer -->
+          <svg
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-0 left-0 h-20 w-full"
+          >
+            <path
+              d="M0,48 C240,114 520,10 800,72 C1040,124 1260,22 1440,54 L1440,120 L0,120 Z"
+              fill="#1e293b"
+              fill-opacity="0.3"
+            ></path>
+            <path
+              d="M0,62 C270,124 540,22 820,82 C1060,132 1280,36 1440,66 L1440,120 L0,120 Z"
+              fill="#1e293b"
+            ></path>
+          </svg>
+        </section>
+      </main>
+
+      <!-- Footer (Charcoal Slate) -->
+      <footer class="bg-cobalt-deep py-section-sm text-on-cobalt-deep">
+        <div class="mx-auto max-w-6xl px-4 sm:px-section-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-2.5">
+              <img src="/images/ahp-logo.png" alt="Logo AHP Form Studio" class="h-6 w-6 object-contain" />
+              <span class="font-title text-[17px] font-bold text-on-cobalt-deep">AHP Form Studio</span>
+            </div>
+            <p class="font-body text-body-sm text-text-muted-dark">
+              Aplikasi Sistem Pendukung Keputusan Metode Analytic Hierarchy Process
+            </p>
+          </div>
+
+          <nav aria-label="Tautan Cepat Footer" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#fitur" class="font-body text-body-sm text-text-muted-dark hover:text-on-cobalt-deep">Fitur</a>
+            <a href="#cara-kerja" class="font-body text-body-sm text-text-muted-dark hover:text-on-cobalt-deep">Cara Kerja</a>
+            <a href="#studi-kasus" class="font-body text-body-sm text-text-muted-dark hover:text-on-cobalt-deep">Studi Kasus</a>
+            <a href="#faq" class="font-body text-body-sm text-text-muted-dark hover:text-on-cobalt-deep">FAQ</a>
+            <a href="/forms.html" class="font-body text-body-sm text-cyan-soft hover:text-on-cobalt-deep">Buka Aplikasi</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const navbar = document.getElementById('main-navbar');
+        const navInner = document.getElementById('nav-inner');
+        const brandText = document.getElementById('nav-brand-text');
+        const navLogoImg = document.getElementById('nav-logo-img');
+        const navLinks = document.querySelectorAll('#main-navbar .nav-link');
+
+        if (!navbar) return;
+
+        function updateNavbar() {
+          const isScrolled = window.scrollY > 24;
+
+          if (isScrolled) {
+            navbar.classList.remove('bg-transparent', 'border-transparent', 'text-white');
+            navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'border-border-subtle', 'shadow-sm', 'text-on-surface');
+
+            if (navInner) {
+              navInner.classList.remove('py-gutter-md');
+              navInner.classList.add('py-6');
+            }
+
+            if (brandText) {
+              brandText.classList.remove('text-white');
+              brandText.classList.add('text-on-surface');
+            }
+
+            if (navLogoImg) {
+              navLogoImg.classList.add('brightness-0');
+            }
+
+            navLinks.forEach(function (link) {
+              link.classList.remove('text-white/90', 'hover:text-white');
+              link.classList.add('text-text-secondary', 'hover:text-primary');
+            });
+          } else {
+            navbar.classList.add('bg-transparent', 'border-transparent', 'text-white');
+            navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'border-border-subtle', 'shadow-sm', 'text-on-surface');
+
+            if (navInner) {
+              navInner.classList.add('py-gutter-md');
+              navInner.classList.remove('py-6');
+            }
+
+            if (brandText) {
+              brandText.classList.add('text-white');
+              brandText.classList.remove('text-on-surface');
+            }
+
+            if (navLogoImg) {
+              navLogoImg.classList.remove('brightness-0');
+            }
+
+            navLinks.forEach(function (link) {
+              link.classList.add('text-white/90', 'hover:text-white');
+              link.classList.remove('text-text-secondary', 'hover:text-primary');
+            });
+          }
+        }
+
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+        updateNavbar();
+
+        // Interactive Step Preview switcher + Dashed Connector
+        const stepGrid = document.getElementById('how-it-works-grid');
+        const stepPreviewWindow = document.getElementById('step-preview-window');
+        const connectorPath = document.getElementById('step-connector-path');
+        const stepTriggers = document.querySelectorAll('[data-step-trigger]');
+        const stepPanels = document.querySelectorAll('[data-step-panel]');
+        const previewBarTitle = document.getElementById('preview-bar-title');
+        const stepTitles = {
+          '1': '01 · Model Builder Canvas',
+          '2': '02 · Kuesioner & Strict Data Cleaning',
+          '3': '03 · Matriks Berpasangan & Uji CR',
+          '4': '04 · Export Laporan Multi-Format',
+        };
+        let activeStep = '1';
+
+        function updateConnectorLine() {
+          if (!stepGrid || !stepPreviewWindow || !connectorPath) return;
+          if (window.innerWidth < 1024) return;
+
+          const activeCard = document.querySelector('[data-step-trigger="' + activeStep + '"]');
+          if (!activeCard) return;
+
+          const gridRect = stepGrid.getBoundingClientRect();
+          const cardRect = activeCard.getBoundingClientRect();
+          const previewRect = stepPreviewWindow.getBoundingClientRect();
+
+          const startX = cardRect.right - gridRect.left;
+          const startY = cardRect.top + cardRect.height / 2 - gridRect.top;
+          const endX = previewRect.left - gridRect.left;
+          const previewCenterY = previewRect.top + previewRect.height / 2 - gridRect.top;
+          const endY = startY + (previewCenterY - startY) * 0.25;
+          const midX = (startX + endX) / 2;
+
+          const isOrange = activeStep === '1' || activeStep === '3';
+          const color = isOrange ? '#f97316' : '#06b6d4';
+
+          connectorPath.setAttribute(
+            'd',
+            'M ' + startX + ' ' + startY + ' H ' + midX + ' V ' + endY + ' H ' + endX
+          );
+          connectorPath.setAttribute('stroke', color);
+        }
+
+        stepTriggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-step-trigger');
+            activeStep = target;
+            stepTriggers.forEach(function (item) {
+              const active = item.getAttribute('data-step-trigger') === target;
+              item.setAttribute('aria-pressed', active ? 'true' : 'false');
+              if (active) {
+                item.classList.remove('opacity-80');
+                item.classList.add('ring-2', target === '1' || target === '3' ? 'ring-orange-bright/60' : 'ring-cyan-accent/60');
+              } else {
+                item.classList.add('opacity-80');
+                item.classList.remove('ring-2', 'ring-orange-bright/60', 'ring-cyan-accent/60');
+              }
+            });
+
+            stepPanels.forEach(function (panel) {
+              if (panel.getAttribute('data-step-panel') === target) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+              } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+              }
+            });
+
+            if (previewBarTitle && stepTitles[target]) {
+              previewBarTitle.textContent = stepTitles[target];
+            }
+
+            requestAnimationFrame(updateConnectorLine);
+          });
+        });
+
+        window.addEventListener('resize', updateConnectorLine);
+        requestAnimationFrame(updateConnectorLine);
+      })();
+    </script>
+  </body>
+</html>

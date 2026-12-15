@@ -1,0 +1,72 @@
+---
+import '../styles/style.css';
+
+interface Props {
+  title: string;
+  entry: 'home' | 'workspace' | 'respondent';
+  bodyClass?: string;
+  includeSheetJS?: boolean;
+  includeModal?: boolean;
+  scripts?: string[];
+}
+
+const {
+  title,
+  entry,
+  bodyClass = '',
+  includeSheetJS = false,
+  includeModal = true,
+  scripts = [
+    '/js/preset-data.js',
+    '/js/ahp-engine.js',
+    '/js/charts.js',
+    '/js/excel-io.js',
+    '/js/sheets-api.js',
+    '/js/auth-api.js',
+  ],
+} = Astro.props;
+
+const supabaseConfig = {
+  url: import.meta.env.PUBLIC_SUPABASE_URL || 'https://ixgtoxiodndexaszvcby.supabase.co',
+  anonKey: import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '',
+};
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="/images/ahp-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {includeSheetJS && (
+      <script
+        is:inline
+        src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+        defer
+      ></script>
+    )}
+  </head>
+  <body data-entry={entry} class={bodyClass || undefined}>
+    <div class="app-shell" id="app-shell">
+      <slot />
+    </div>
+
+    {includeModal && (
+      <div class="modal-overlay" id="modal-overlay" hidden>
+        <div class="modal-card" id="modal-card"></div>
+      </div>
+    )}
+
+    <script is:inline define:vars={{ supabaseConfig }}>
+      window.__AHP_SUPABASE__ = supabaseConfig;
+    </script>
+    {scripts.map((src) => <script is:inline src={src}></script>)}
+  </body>
+</html>

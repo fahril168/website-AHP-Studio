@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Isi Kuesioner — AHP Form Studio"
+  entry="respondent"
+  bodyClass="respondent-mode"
+  includeModal={false}
+  scripts={[
+    '/js/preset-data.js',
+    '/js/ahp-engine.js',
+    '/js/sheets-api.js',
+    '/js/auth-api.js',
+  ]}
+>
+  <div class="main-wrap">
+    <!-- Landing-Page Style Orange Low-Poly Header + Organic Wave for Respondents -->
+    <section class="studio-hero-banner" aria-label="Header Kuesioner AHP">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" class="studio-hero-facets">
+        <polygon points="0,0 380,0 220,180" fill="#fb923c" fill-opacity="0.35"></polygon>
+        <polygon points="380,0 820,90 220,180" fill="#c2410c" fill-opacity="0.5"></polygon>
+        <polygon points="820,90 1440,0 1440,260" fill="#9a3412" fill-opacity="0.4"></polygon>
+      </svg>
+
+      <div class="studio-hero-banner-inner" style="max-width:804px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="/images/ahp-logo.png" alt="Logo AHP Form Studio" style="width:24px;height:24px;object-fit:contain;flex-shrink:0;" />
+          <div>
+            <div style="font-weight:800;font-size:16.5px;letter-spacing:-0.02em;">AHP Form Studio</div>
+            <div style="font-size:12px;opacity:0.88;">Formulir Perbandingan Berpasangan &amp; Penilaian Responden</div>
+          </div>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" class="studio-hero-wave">
+        <path d="M0,42 C240,94 480,10 760,60 C1020,98 1260,18 1440,48 L1440,100 L0,100 Z" fill="#f1f5f9" fill-opacity="0.3"></path>
+        <path d="M0,58 C270,100 510,22 790,72 C1050,104 1280,30 1440,60 L1440,100 L0,100 Z" fill="#f1f5f9"></path>
+      </svg>
+    </section>
+
+    <div class="toast-banner" id="toast-banner" hidden></div>
+
+    <main class="page-content" id="page-content">
+      <!-- Rendered by src/scripts/pages/respondent.js -->
+    </main>
+  </div>
+
+  <script>
+    import { initRespondentPage } from '../scripts/pages/respondent.js';
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRespondentPage);
+    } else {
+      initRespondentPage();
+    }
+  </script>
+</BaseLayout>

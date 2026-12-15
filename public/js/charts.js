@@ -4,11 +4,11 @@
 
   const FONT_STACK = "'Plus Jakarta Sans', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif";
   const ALT_COLORS = {
-    Grab: '#18181b',   // Zinc-900 (Primary shadcn)
-    Gojek: '#059669',  // Emerald-600
-    Maxim: '#2563eb'   // Blue-600
+    Grab: '#f97316',   // Vibrant Orange (#1 on Landing Page)
+    Gojek: '#06b6d4',  // Vibrant Cyan (#2 on Landing Page)
+    Maxim: '#0369a1'   // Primary Cobalt Blue (#3 on Landing Page)
   };
-  const PALETTE = ['#18181b', '#059669', '#2563eb', '#d97706', '#7c3aed', '#e11d48', '#0891b2', '#65a30d'];
+  const PALETTE = ['#f97316', '#06b6d4', '#0369a1', '#1e293b', '#ea580c', '#0891b2', '#fb923c', '#0284c7'];
 
   function escapeXml(str) {
     return String(str === null || str === undefined ? '' : str)
@@ -97,7 +97,7 @@
     parts.push(`
       <defs>
         <marker id="arrow-charcoal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-          <polygon points="0 0, 7 3.5, 0 7" fill="#111827"/>
+          <polygon points="0 0, 7 3.5, 0 7" fill="#0369a1"/>
         </marker>
         <marker id="arrow-muted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
           <polygon points="0 0, 7 3.5, 0 7" fill="#cbd5e1"/>
@@ -110,7 +110,7 @@
     critCoords.forEach(function (c, i) {
       const sw = (1.1 + (criteriaWeights[i] || 0) * 4).toFixed(2);
       const midY = (gy + c.y) / 2;
-      parts.push(`<path d="M ${gx} ${gy} C ${gx} ${midY}, ${c.cx} ${midY}, ${c.cx} ${c.y - 3}" fill="none" stroke="#111827" stroke-width="${sw}" opacity="0.75" marker-end="url(#arrow-charcoal)"/>`);
+      parts.push(`<path d="M ${gx} ${gy} C ${gx} ${midY}, ${c.cx} ${midY}, ${c.cx} ${c.y - 3}" fill="none" stroke="#0369a1" stroke-width="${sw}" opacity="0.78" marker-end="url(#arrow-charcoal)"/>`);
     });
 
     critCoords.forEach(function (c) {
@@ -122,31 +122,31 @@
       });
     });
 
-    parts.push(`<rect x="${goalBox.x}" y="${goalBox.y}" width="${goalBox.w}" height="${goalBox.h}" rx="12" fill="#111315"/>`);
-    parts.push(`<text x="${width / 2}" y="${goalBox.y + 24}" text-anchor="middle" font-size="10" font-weight="700" fill="#4ade80" letter-spacing="0.06em">GOAL</text>`);
+    parts.push(`<rect x="${goalBox.x}" y="${goalBox.y}" width="${goalBox.w}" height="${goalBox.h}" rx="14" fill="#1e293b"/>`);
+    parts.push(`<text x="${width / 2}" y="${goalBox.y + 24}" text-anchor="middle" font-size="10" font-weight="700" fill="#22d3ee" letter-spacing="0.06em">GOAL</text>`);
     parts.push(`<text x="${width / 2}" y="${goalBox.y + 44}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">${escapeXml(truncateText(goalLabel, 42))}</text>`);
 
     critCoords.forEach(function (c, i) {
       const lines = wrapLines(criteriaNames[i], 18);
       const pct = ((criteriaWeights[i] || 0) * 100).toFixed(2) + '%';
-      parts.push(`<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>`);
+      parts.push(`<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4"/>`);
       if (lines.length === 1) {
-        parts.push(`<text x="${c.cx}" y="${c.y + 28}" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">${escapeXml(lines[0])}</text>`);
+        parts.push(`<text x="${c.cx}" y="${c.y + 28}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${escapeXml(lines[0])}</text>`);
       } else {
-        parts.push(`<text x="${c.cx}" y="${c.y + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">${escapeXml(lines[0])}</text>`);
-        parts.push(`<text x="${c.cx}" y="${c.y + 36}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">${escapeXml(lines[1])}</text>`);
+        parts.push(`<text x="${c.cx}" y="${c.y + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${escapeXml(lines[0])}</text>`);
+        parts.push(`<text x="${c.cx}" y="${c.y + 36}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${escapeXml(lines[1])}</text>`);
       }
-      parts.push(`<rect x="${c.cx - 34}" y="${c.y + 44}" width="68" height="19" rx="9" fill="#ecfdf5"/>`);
-      parts.push(`<text x="${c.cx}" y="${c.y + 57}" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">${pct}</text>`);
+      parts.push(`<rect x="${c.cx - 34}" y="${c.y + 44}" width="68" height="19" rx="9" fill="#ecfeff"/>`);
+      parts.push(`<text x="${c.cx}" y="${c.y + 57}" text-anchor="middle" font-size="11" font-weight="700" fill="#155e75">${pct}</text>`);
     });
 
     altCoords.forEach(function (a, i) {
       const isBest = i === bestAltIdx && altNormals.length > 0;
       const color = getAltColor(altNames[i], i);
       const pct = ((altNormals[i] || 0) * 100).toFixed(2) + '%';
-      parts.push(`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="10" fill="#ffffff" stroke="${isBest ? '#10b981' : '#e2e8f0'}" stroke-width="${isBest ? '2' : '1.4'}"/>`);
+      parts.push(`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="12" fill="${isBest ? '#fff7ed' : '#ffffff'}" stroke="${isBest ? '#f97316' : '#e2e8f0'}" stroke-width="${isBest ? '2' : '1.4'}"/>`);
       if (isBest) {
-        parts.push(`<rect x="${a.x + a.w - 42}" y="${a.y - 10}" width="36" height="19" rx="9" fill="#10b981"/>`);
+        parts.push(`<rect x="${a.x + a.w - 42}" y="${a.y - 10}" width="36" height="19" rx="9" fill="#ea580c"/>`);
         parts.push(`<text x="${a.x + a.w - 24}" y="${a.y + 3}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">#1</text>`);
       }
       parts.push(`<text x="${a.cx}" y="${a.y + 30}" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">${escapeXml(truncateText(altNames[i], 20))}</text>`);
@@ -477,9 +477,9 @@
 
     // Current Base Weight Line
     const baseX = mapX(sensData.baseWeight);
-    parts.push(`<line x1="${baseX.toFixed(1)}" y1="${topPad}" x2="${baseX.toFixed(1)}" y2="${topPad + plotH}" stroke="#111827" stroke-width="1.4" stroke-dasharray="4 4"/>`);
+    parts.push(`<line x1="${baseX.toFixed(1)}" y1="${topPad}" x2="${baseX.toFixed(1)}" y2="${topPad + plotH}" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="4 4"/>`);
     const pillX = Math.min(leftPad + plotW - 94, Math.max(leftPad, baseX - 47));
-    parts.push(`<rect x="${pillX.toFixed(1)}" y="${topPad + 4}" width="94" height="19" rx="6" fill="#111315"/>`);
+    parts.push(`<rect x="${pillX.toFixed(1)}" y="${topPad + 4}" width="94" height="19" rx="9" fill="#1e293b"/>`);
     parts.push(`<text x="${(pillX + 47).toFixed(1)}" y="${topPad + 17}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Basis: ${(sensData.baseWeight * 100).toFixed(1)}%</text>`);
 
     // Live Simulation Weight Line (synced with Simulasi Bobot sliders)
@@ -490,9 +490,9 @@
       const simPillX = Math.min(leftPad + plotW - simPillW, Math.max(leftPad, simX - simPillW / 2));
       const overlapsBase = Math.abs(simPillX - pillX) < 98;
       const simPillY = overlapsBase ? topPad + 27 : topPad + 4;
-      parts.push(`<line x1="${simX.toFixed(1)}" y1="${topPad}" x2="${simX.toFixed(1)}" y2="${topPad + plotH}" stroke="#059669" stroke-width="2"/>`);
-      parts.push(`<rect x="${simPillX.toFixed(1)}" y="${simPillY}" width="${simPillW}" height="19" rx="6" fill="#059669"/>`);
-      parts.push(`<text x="${(simPillX + simPillW / 2).toFixed(1)}" y="${simPillY + 13}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Simulasi: ${(clampedSim * 100).toFixed(1)}%</text>`);
+      parts.push(`<line x1="${simX.toFixed(1)}" y1="${topPad}" x2="${simX.toFixed(1)}" y2="${topPad + plotH}" stroke="#06b6d4" stroke-width="2"/>`);
+      parts.push(`<rect x="${simPillX.toFixed(1)}" y="${simPillY}" width="${simPillW}" height="19" rx="9" fill="#06b6d4"/>`);
+      parts.push(`<text x="${(simPillX + simPillW / 2).toFixed(1)}" y="${simPillY + 13}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Simulasi: ${(clampedSim * 100).toFixed(1)}%</text>`);
     }
 
     // Rank Reversal Breakpoints
@@ -526,10 +526,10 @@
 
     // Hover overlay group (hidden until pointer moves over plot)
     parts.push(`<g class="sens-hover-layer" style="display:none;pointer-events:none;">`);
-    parts.push(`<rect class="sens-hover-band" x="0" y="${topPad}" width="26" height="${plotH}" fill="#10b981" fill-opacity="0.08"/>`);
-    parts.push(`<line class="sens-hover-line" x1="0" y1="${topPad}" x2="0" y2="${topPad + plotH}" stroke="#10b981" stroke-width="1.3"/>`);
-    parts.push(`<rect class="sens-tip-box" x="0" y="${topPad + 6}" width="136" height="${24 + altNames.length * 16}" rx="8" fill="#111315" opacity="0.94"/>`);
-    parts.push(`<text class="sens-tip-title" x="0" y="${topPad + 22}" font-size="10.5" font-weight="700" fill="#4ade80"></text>`);
+    parts.push(`<rect class="sens-hover-band" x="0" y="${topPad}" width="26" height="${plotH}" fill="#06b6d4" fill-opacity="0.1"/>`);
+    parts.push(`<line class="sens-hover-line" x1="0" y1="${topPad}" x2="0" y2="${topPad + plotH}" stroke="#06b6d4" stroke-width="1.3"/>`);
+    parts.push(`<rect class="sens-tip-box" x="0" y="${topPad + 6}" width="136" height="${24 + altNames.length * 16}" rx="10" fill="#1e293b" opacity="0.95"/>`);
+    parts.push(`<text class="sens-tip-title" x="0" y="${topPad + 22}" font-size="10.5" font-weight="700" fill="#22d3ee"></text>`);
     altNames.forEach(function (_, aIdx) {
       parts.push(`<text class="sens-tip-row-${aIdx}" x="0" y="${topPad + 38 + aIdx * 16}" font-size="10.5" fill="#ffffff"></text>`);
     });
@@ -645,13 +645,13 @@
       });
       const vals = keys.map(function (k) { return demographics.freqDist[k] || 0; });
       const totalFreq = vals.reduce(function (a, b) { return a + b; }, 0);
-      renderSimpleBarSvg(containerFreq, 'Frekuensi Pemakaian Ojek Online / Bulan (n=' + totalFreq + ')', keys, vals, '#111827', 'demographics-freq');
+      renderSimpleBarSvg(containerFreq, 'Frekuensi Pemakaian Ojek Online / Bulan (n=' + totalFreq + ')', keys, vals, '#0369a1', 'demographics-freq');
     }
 
     if (containerApps && demographics.appUsageStrict) {
       const keys = Object.keys(demographics.appUsageStrict);
       const vals = keys.map(function (k) { return demographics.appUsageStrict[k] || 0; });
-      renderSimpleBarSvg(containerApps, 'Responden Valid per Aplikasi (Strict Mode)', keys, vals, '#10b981', 'demographics-apps');
+      renderSimpleBarSvg(containerApps, 'Responden Valid per Aplikasi (Strict Mode)', keys, vals, '#f97316', 'demographics-apps');
     }
   }
 

@@ -1,0 +1,14 @@
+{
+  "name": "ahp-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node tests/verify-engine.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
+  }
+}
