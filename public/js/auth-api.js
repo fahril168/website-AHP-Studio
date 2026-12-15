@@ -414,24 +414,24 @@
     const pill = document.createElement('div');
     pill.id = 'auth-user-pill';
     pill.style.cssText =
-      'display:inline-flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;border-radius:999px;border:1px solid rgba(15,23,42,0.12);background:#ffffff;font-size:12.5px;box-shadow:0 2px 8px rgba(15,23,42,0.08);';
+      'display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 6px 4px 10px;border-radius:999px;border:1px solid rgba(15,23,42,0.12);background:#ffffff;font-size:12.5px;box-shadow:0 2px 8px rgba(15,23,42,0.08);';
 
     const roleColor = user.role === 'admin' ? '#ea580c' : '#06b6d4';
     const roleText = user.role === 'admin' ? '#ffffff' : '#0f172a';
     const roleLabel = user.role === 'admin' ? 'Admin' : 'User';
 
     pill.innerHTML =
-      '<span style="font-weight:700;color:#0f172a;">' +
+      '<span style="font-weight:700;color:#0f172a;min-width:0;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
       escapeHtml(user.name) +
       '</span>' +
-      '<span style="padding:2px 8px;border-radius:999px;background:' +
+      '<span style="flex-shrink:0;padding:2px 8px;border-radius:999px;background:' +
       roleColor +
       ';color:' +
       roleText +
       ';font-size:11px;font-weight:700;">' +
       roleLabel +
       '</span>' +
-      '<button type="button" id="btn-auth-logout" style="padding:4px 11px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;">Keluar</button>';
+      '<button type="button" id="btn-auth-logout" style="flex-shrink:0;padding:4px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;">Keluar</button>';
 
     container.appendChild(pill);
 

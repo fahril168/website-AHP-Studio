@@ -189,20 +189,44 @@
             </a>
           </nav>
 
-          <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-2 sm:gap-gutter-sm">
             <a
               href="/forms.html"
-              class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-cyan-accent px-gutter-md py-2 text-white shadow-sm transition-opacity duration-state-change hover:opacity-90"
+              class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-cyan-accent px-3.5 py-1.5 sm:px-gutter-md sm:py-2 text-white shadow-sm transition-opacity duration-state-change hover:opacity-90"
             >
-              <span class="font-label text-label-lg">Buka Aplikasi</span>
+              <span class="font-label text-[13px] sm:text-label-lg whitespace-nowrap">Buka Aplikasi</span>
             </a>
+            <button
+              type="button"
+              id="mobile-nav-toggle"
+              aria-label="Buka menu navigasi"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+              class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-current/25 bg-white/10 text-current transition hover:bg-white/20"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
           </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div
+          id="mobile-nav-drawer"
+          hidden
+          class="md:hidden border-t border-border-subtle/50 bg-white/95 backdrop-blur-md text-on-surface shadow-lg"
+        >
+          <nav aria-label="Navigasi Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
+            <a href="#fitur" class="mobile-nav-link rounded-xl px-3 py-2.5 font-label text-label-lg text-text-secondary hover:bg-surface-tint hover:text-primary">Fitur</a>
+            <a href="#cara-kerja" class="mobile-nav-link rounded-xl px-3 py-2.5 font-label text-label-lg text-text-secondary hover:bg-surface-tint hover:text-primary">Cara Kerja</a>
+            <a href="#studi-kasus" class="mobile-nav-link rounded-xl px-3 py-2.5 font-label text-label-lg text-text-secondary hover:bg-surface-tint hover:text-primary">Studi Kasus</a>
+            <a href="#faq" class="mobile-nav-link rounded-xl px-3 py-2.5 font-label text-label-lg text-text-secondary hover:bg-surface-tint hover:text-primary">FAQ</a>
+          </nav>
         </div>
       </header>
 
       <main id="top" class="flex-1">
         <!-- 2. Hero Section (Rich Deep Orange + Faceted Low-Poly SVG + White Text + Cyan Pill CTA) -->
-        <section class="relative overflow-hidden bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c] pt-28 lg:pt-36 pb-28 text-white">
+        <section class="relative overflow-hidden bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c] pt-24 sm:pt-28 lg:pt-36 pb-20 sm:pb-28 text-white">
           <!-- Geometric low-poly facet overlay -->
           <svg
             viewBox="0 0 1440 600"
@@ -231,17 +255,17 @@
                   Buat kuesioner berpasangan, hitung bobot &amp; Consistency Ratio (CR) otomatis, hingga uji sensitivitas dalam satu workspace.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-gutter-md pt-gutter-xs w-full sm:w-auto">
                   <a
                     href="/forms.html"
-                    class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cyan-accent px-gutter-lg py-3 text-white shadow-lg transition-opacity duration-state-change hover:opacity-90"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cyan-accent px-gutter-lg py-3 text-white shadow-lg transition-opacity duration-state-change hover:opacity-90"
                   >
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
                     <span class="font-label text-label-lg">Mulai Buat Kuesioner</span>
                   </a>
                   <a
                     href="/workspace.html"
-                    class="inline-flex items-center justify-center rounded-full border border-white/75 bg-transparent px-gutter-lg py-3 text-white shadow-sm transition-colors duration-state-change hover:bg-white/15"
+                    class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-white/75 bg-transparent px-gutter-lg py-3 text-white shadow-sm transition-colors duration-state-change hover:bg-white/15"
                   >
                     <span class="font-label text-label-lg">Coba Data Preset</span>
                   </a>
@@ -716,19 +740,19 @@
                       <span class="h-2.5 w-2.5 rounded-full bg-cyan-accent"></span>
                       <span class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>
                     </div>
-                    <span id="preview-bar-title" class="font-mono text-mono-sm text-cyan-soft">
+                    <span id="preview-bar-title" class="font-mono text-mono-sm text-cyan-soft truncate max-w-[160px] sm:max-w-none">
                       01 · Model Builder Canvas
                     </span>
-                    <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-mono-sm text-white/80">
+                    <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-mono-sm text-white/80 shrink-0">
                       Preview
                     </span>
                   </div>
 
-                  <!-- Inner Viewport (Fixed Height so all 4 steps stay identical) -->
-                  <div class="rounded-2xl bg-surface-tint p-5 sm:p-6 h-[380px] overflow-y-auto flex flex-col justify-between">
+                  <!-- Inner Viewport (Fixed Height on desktop, flexible on mobile) -->
+                  <div class="rounded-2xl bg-surface-tint p-3.5 sm:p-6 min-h-[340px] sm:h-[380px] overflow-y-auto flex flex-col justify-between">
                     <!-- Panel 1: Model Hierarki -->
-                    <div data-step-panel="1" class="step-panel flex flex-col justify-between gap-5 h-full">
-                      <div class="flex items-center justify-between">
+                    <div data-step-panel="1" class="step-panel flex flex-col justify-between gap-4 sm:gap-5 h-full">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <span class="font-mono text-mono-sm text-orange-accent">KANVAS HIERARKI</span>
                           <h4 class="font-title text-title-lg text-on-surface">Struktur Keputusan 3 Level</h4>
@@ -772,8 +796,8 @@
                     </div>
 
                     <!-- Panel 2: Kumpulkan Data -->
-                    <div data-step-panel="2" class="step-panel hidden flex-col justify-between gap-5 h-full">
-                      <div class="flex items-center justify-between">
+                    <div data-step-panel="2" class="step-panel hidden flex-col justify-between gap-4 sm:gap-5 h-full">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <span class="font-mono text-mono-sm text-primary">PENGUMPULAN DATA</span>
                           <h4 class="font-title text-title-lg text-on-surface">Link Kuesioner &amp; Impor Excel</h4>
@@ -1277,7 +1301,7 @@
 
             if (navInner) {
               navInner.classList.remove('py-gutter-md');
-              navInner.classList.add('py-6');
+              navInner.classList.add('py-3.5', 'sm:py-6');
             }
 
             if (brandText) {
@@ -1299,7 +1323,7 @@
 
             if (navInner) {
               navInner.classList.add('py-gutter-md');
-              navInner.classList.remove('py-6');
+              navInner.classList.remove('py-3.5', 'sm:py-6');
             }
 
             if (brandText) {
@@ -1320,6 +1344,28 @@
 
         window.addEventListener('scroll', updateNavbar, { passive: true });
         updateNavbar();
+
+        // Mobile Navigation Drawer
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+        if (mobileNavToggle && mobileNavDrawer) {
+          mobileNavToggle.addEventListener('click', function () {
+            const isHidden = mobileNavDrawer.hasAttribute('hidden');
+            if (isHidden) {
+              mobileNavDrawer.removeAttribute('hidden');
+              mobileNavToggle.setAttribute('aria-expanded', 'true');
+            } else {
+              mobileNavDrawer.setAttribute('hidden', '');
+              mobileNavToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+          document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileNavDrawer.setAttribute('hidden', '');
+              mobileNavToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
 
         // Interactive Step Preview switcher + Dashed Connector
         const stepGrid = document.getElementById('how-it-works-grid');

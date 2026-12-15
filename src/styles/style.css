@@ -2501,20 +2501,77 @@ table.raw-table-sticky thead th:first-child {
 }
 
 @media (max-width: 600px) {
-  /* Home Topbar stays 1 clean row */
+  /* Home Topbar wraps cleanly without overflowing */
   body.home-mode .topbar {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     padding: 10px 14px;
+    gap: 8px;
   }
 
   body.home-mode .topbar-left {
     width: auto;
     flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body.home-mode .home-brand-title {
+    font-size: 14.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   body.home-mode .topbar-right {
     width: auto;
-    flex: 0 0 auto;
+    max-width: 100%;
+    flex: 0 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  /* Studio Hero Banner on mobile */
+  .studio-hero-banner {
+    padding: 24px 16px 54px;
+  }
+
+  .studio-hero-title {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  .studio-hero-sub {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .studio-hero-wave {
+    height: 30px;
+  }
+
+  /* Fullscreen Raw Table on mobile */
+  .raw-fullscreen-overlay {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .raw-fullscreen-topbar {
+    padding: 10px 12px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .raw-fullscreen-topbar .btn-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .raw-fullscreen-topbar .btn-group .btn {
+    flex: 1 1 auto;
   }
 
   /* Workspace Topbar cleanly splits into 2 rows */
@@ -2536,13 +2593,16 @@ table.raw-table-sticky thead th:first-child {
 
   body:not(.home-mode) .topbar-right {
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
   }
 
   body:not(.home-mode) .topbar-right .btn {
-    width: 100%;
+    width: auto;
+    flex: 0 0 auto;
   }
 
   .page-content {
