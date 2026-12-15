@@ -63,6 +63,9 @@
     try {
       localStorage.removeItem(STORAGE_KEY_TOKEN);
       localStorage.removeItem(STORAGE_KEY_USER);
+      localStorage.removeItem('ahp_studio_forms_store_v2');
+      localStorage.removeItem('ahp_studio_active_form_id_v1');
+      localStorage.removeItem('ahp_studio_forms_owner_v1');
     } catch (e) {}
   }
 

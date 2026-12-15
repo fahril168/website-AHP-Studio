@@ -274,14 +274,11 @@ function renderFormsHomePage(container) {
       const id = el.getAttribute('data-id');
       const f = findFormById(id);
       if (!f) return;
-      if (State.forms.length <= 1) {
-        showToast('Minimal harus ada 1 kuesioner di dalam aplikasi.', true);
-        return;
-      }
       if (!window.confirm('Hapus kuesioner "' + f.title + '" beserta seluruh data jawabannya?')) return;
       State.forms = State.forms.filter(function (x) { return x.id !== id; });
       if (State.activeFormId === id) {
-        loadFormIntoWorkspace(State.forms[0].id);
+        if (State.forms.length > 0) loadFormIntoWorkspace(State.forms[0].id);
+        else State.activeFormId = '';
         State.viewMode = 'home';
       }
       saveAllFormsToLocal();

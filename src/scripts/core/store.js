@@ -287,17 +287,39 @@ function ensureUniqueSheetName(baseSlug, ignoreFormId) {
 
 /* ==================== STORE <-> WORKSPACE SYNC ==================== */
 function initFormsStore() {
+  const AuthAPI = window.AHPAuthAPI;
+  const currentUser = AuthAPI && AuthAPI.getToken() ? AuthAPI.getCurrentUser() : null;
+  const ownerId = currentUser && currentUser.id ? String(currentUser.id) : '';
+
+  if (ownerId) {
+    try {
+      const prevOwner = localStorage.getItem('ahp_studio_forms_owner_v1') || '';
+      if (prevOwner !== ownerId) {
+        localStorage.removeItem('ahp_studio_forms_store_v2');
+        localStorage.removeItem('ahp_studio_active_form_id_v1');
+        localStorage.setItem('ahp_studio_forms_owner_v1', ownerId);
+      }
+    } catch (e) {}
+  }
+
   const stored = SheetsAPI ? SheetsAPI.loadStoredForms() : null;
   if (stored && stored.length > 0) {
     State.forms = stored.map(normalizeFormObject);
+  } else if (ownerId) {
+    State.forms = [];
   } else {
     State.forms = [buildKelompok5FormObject()];
     saveAllFormsToLocal();
   }
-  if (!State.activeFormId || !findFormById(State.activeFormId)) {
-    State.activeFormId = State.forms[0].id;
+
+  if (State.forms.length > 0) {
+    if (!State.activeFormId || !findFormById(State.activeFormId)) {
+      State.activeFormId = State.forms[0].id;
+    }
+    loadFormIntoWorkspace(State.activeFormId);
+  } else {
+    State.activeFormId = '';
   }
-  loadFormIntoWorkspace(State.activeFormId);
 }
 
 function normalizeFormObject(f) {
@@ -409,19 +431,42 @@ function scheduleDbFormSync(form) {
 async function pullFormsFromDatabase() {
   const AuthAPI = window.AHPAuthAPI;
   if (!AuthAPI || !AuthAPI.getToken()) return;
+  const currentUser = AuthAPI.getCurrentUser();
   try {
     const remoteItems = await AuthAPI.listForms();
-    if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
+    if (!Array.isArray(remoteItems)) return;
+
+    const dbForms = [];
     remoteItems.forEach(function (item) {
       if (!item || !item.form || !item.form.id) return;
-      const rf = normalizeFormItem(item.form);
-      const idx = State.forms.findIndex(function (x) { return x.id === rf.id; });
-      if (idx >= 0) {
-        State.forms[idx] = rf;
-      } else {
-        State.forms.unshift(rf);
-      }
+      dbForms.push(normalizeFormObject(item.form));
     });
+
+    // Seed Kelompok 5 preset ONLY for owner/admin account when they have no forms yet
+    const isOwnerAccount =
+      currentUser &&
+      (currentUser.role === 'admin' ||
+        String(currentUser.email || '').toLowerCase() === 'fahrilmuhhammad@gmail.com');
+    const seedFlagKey = currentUser ? 'ahp_studio_k5_seeded_' + currentUser.id : '';
+
+    if (isOwnerAccount && dbForms.length === 0 && seedFlagKey && !localStorage.getItem(seedFlagKey)) {
+      const k5 = buildKelompok5FormObject();
+      try {
+        await AuthAPI.saveForm(k5);
+        localStorage.setItem(seedFlagKey, '1');
+        dbForms.push(k5);
+      } catch (e) {}
+    }
+
+    State.forms = dbForms;
+    if (State.forms.length > 0) {
+      if (!State.activeFormId || !findFormById(State.activeFormId)) {
+        State.activeFormId = State.forms[0].id;
+      }
+      loadFormIntoWorkspace(State.activeFormId);
+    } else {
+      State.activeFormId = '';
+    }
     saveAllFormsToLocal();
     renderApp();
   } catch (e) {
@@ -467,7 +512,7 @@ async function loadPublicFormFromDatabase(formId) {
   try {
     const res = await AuthAPI.getForm(formId, true);
     if (res && res.form && res.form.id) {
-      const rf = normalizeFormItem(res.form);
+      const rf = normalizeFormObject(res.form);
       const idx = State.forms.findIndex(function (x) { return x.id === rf.id; });
       if (idx >= 0) State.forms[idx] = rf;
       else State.forms.push(rf);
