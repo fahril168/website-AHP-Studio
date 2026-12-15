@@ -2574,30 +2574,33 @@ table.raw-table-sticky thead th:first-child {
     flex: 1 1 auto;
   }
 
-  /* Workspace Topbar cleanly splits into 2 rows */
+  /* Workspace Topbar stays 1 clean row without folder/form title input on mobile */
   body:not(.home-mode) .topbar {
     padding: 10px 12px;
     gap: 8px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
   }
 
   body:not(.home-mode) .topbar-left {
-    width: 100%;
-    flex: 1 1 100%;
+    width: auto;
+    flex: 0 0 auto;
     gap: 8px;
   }
 
   .topbar-search-wrap {
-    height: 38px;
-    padding: 0 11px;
+    display: none;
   }
 
   body:not(.home-mode) .topbar-right {
-    width: 100%;
+    width: auto;
+    flex: 1 1 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 6px;
   }
 
   body:not(.home-mode) .topbar-right .btn {
@@ -2719,9 +2722,15 @@ table.raw-table-sticky thead th:first-child {
     overflow-wrap: anywhere;
   }
 
+  .kpi-foot {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
   .kpi-pill {
     font-size: 11px;
     padding: 2.5px 8px;
+    white-space: nowrap;
   }
 
   .kpi-meta-right {
@@ -2959,6 +2968,21 @@ table.raw-table-sticky thead th:first-child {
   table.data-table td {
     padding: 8.5px 9px;
     font-size: 12.5px;
+  }
+
+  table.sd-matrix th:first-child,
+  table.sd-matrix td.row-head,
+  .supermatrix-table th:first-child,
+  .supermatrix-table td:first-child,
+  .ratings-table th:first-child,
+  .ratings-table td:first-child {
+    max-width: 112px;
+    min-width: 88px;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.25;
+    font-size: 11.5px;
+    padding: 8px 8px;
   }
 
   .dropzone-hint {

@@ -119,11 +119,25 @@
       headers['Authorization'] = 'Bearer ' + token;
     }
 
-    const res = await fetch(getApiBase() + path, {
-      method: opts.method || 'GET',
-      headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-    });
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+
+    let res;
+    try {
+      res = await fetch(getApiBase() + path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        signal: controller ? controller.signal : undefined,
+      });
+    } catch (err) {
+      if (timer) clearTimeout(timer);
+      if (err && err.name === 'AbortError') {
+        throw new Error('Koneksi ke server lokal (XAMPP) timeout. Pastikan Apache & MySQL aktif atau gunakan Supabase.');
+      }
+      throw new Error('Tidak dapat terhubung ke server lokal (' + getApiBase() + '). Pastikan XAMPP aktif.');
+    }
+    if (timer) clearTimeout(timer);
 
     const data = await res.json().catch(function () {
       return { ok: false, error: 'Respons server tidak valid.' };
