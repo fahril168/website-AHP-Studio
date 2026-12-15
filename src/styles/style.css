@@ -757,7 +757,7 @@ body.home-mode .topbar {
 
 .tab-btn.active {
   background: var(--cyan);
-  color: #0f172a;
+  color: #ffffff;
   font-weight: 700;
   box-shadow: var(--shadow-xs);
 }

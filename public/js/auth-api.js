@@ -431,7 +431,7 @@
       'display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 6px 4px 10px;border-radius:999px;border:1px solid rgba(15,23,42,0.12);background:#ffffff;font-size:12.5px;box-shadow:0 2px 8px rgba(15,23,42,0.08);';
 
     const roleColor = user.role === 'admin' ? '#ea580c' : '#06b6d4';
-    const roleText = user.role === 'admin' ? '#ffffff' : '#0f172a';
+    const roleText = '#ffffff';
     const roleLabel = user.role === 'admin' ? 'Admin' : 'User';
 
     pill.innerHTML =
